@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "type": "command",
+        "command": "/home/arieljay/.copilot/hooks/scripts/inject-memory.sh",
+        "timeout": 5
+      }
+    ]
+  }
+}

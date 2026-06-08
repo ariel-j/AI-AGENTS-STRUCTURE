@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "PostToolUse": [
+      {
+        "type": "command",
+        "command": "/home/arieljay/.copilot/hooks/scripts/post-edit-check.sh",
+        "timeout": 15
+      }
+    ]
+  }
+}

@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Air-Gap — 6 Approaches</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:system-ui,sans-serif;background:#0D1B2A;color:#E8EDF2;padding:24px}
+h1{font-size:20px;font-weight:600;color:#fff;margin-bottom:4px}
+.sub{font-size:13px;color:#90A4AE;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+.card{background:#162435;border-radius:12px;overflow:hidden;border:1.5px solid #1e3a52;transition:border-color .2s}
+.card:hover{border-color:#00C2CB44}
+.card-hdr{padding:12px 16px;display:flex;align-items:center;gap:10px}
+.num{font-size:14px;font-weight:700;padding:3px 10px;border-radius:5px;color:#0D1B2A;flex-shrink:0}
+.card-title{font-size:12px;font-weight:600;color:#fff;line-height:1.3;flex:1}
+.tag{font-size:10px;padding:2px 8px;border-radius:20px;font-weight:600;flex-shrink:0}
+.diag-wrap{padding:0 12px 8px;position:relative}
+.diag-label{font-size:10px;color:#90A4AE;text-align:center;margin-bottom:4px;font-weight:500;letter-spacing:.3px}
+svg.flow{width:100%;height:auto;display:block;border-radius:6px;background:#0D1B2A}
+.card-footer{padding:10px 16px;display:grid;grid-template-columns:1fr 1fr;gap:8px;border-top:1px solid #1e3a52}
+.foot-block{}
+.foot-lbl{font-size:10px;font-weight:600;margin-bottom:3px;text-transform:uppercase;letter-spacing:.3px}
+.foot-txt{font-size:11px;color:#BDC8D4;line-height:1.4;font-style:italic}
+@keyframes dashflow{to{stroke-dashoffset:-20}}
+@keyframes dashflowL{to{stroke-dashoffset:20}}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.4}}
+.anim-fwd{animation:dashflow 1.3s linear infinite}
+.anim-rev{animation:dashflowL 1.3s linear infinite}
+.anim-pulse{animation:pulse 2s ease-in-out infinite}
+</style>
+</head>
+<body>
+<h1>How Do We Split the System? — 6 Approaches</h1>
+<p class="sub">Animated flow diagrams showing how data and code move across the air-gap. All 6 options at a glance.</p>
+<div class="grid">
+
+<!-- ═══ 01 FULL EXTRACTION ══════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr" style="background:#1a2e1a">
+    <span class="num" style="background:#27AE60">01</span>
+    <span class="card-title">Full Service Extraction</span>
+    <span class="tag" style="background:#27AE6022;color:#27AE60;border:1px solid #27AE6044">Clean</span>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-label">Data / code flow</div>
+    <svg class="flow" viewBox="0 0 320 180">
+      <defs>
+        <marker id="ag1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#27AE60" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- External zone -->
+      <rect x="4" y="4" width="128" height="172" rx="8" fill="#1a2b1a" stroke="#27AE60" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="68" y="18" text-anchor="middle" font-size="9" fill="#27AE60" font-weight="600">EXTERNAL</text>
+      <rect x="12" y="24" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#27AE6066" stroke-width="0.8"/>
+      <text x="68" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#7ee07e">Angular component</text>
+      <text x="68" y="48" text-anchor="middle" font-size="8" fill="#559955">non-sensitive UI</text>
+      <rect x="12" y="60" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#27AE6066" stroke-width="0.8"/>
+      <text x="68" y="72" text-anchor="middle" font-size="9" font-weight="600" fill="#7ee07e">C# service (clean)</text>
+      <text x="68" y="84" text-anchor="middle" font-size="8" fill="#559955">reporting / projections</text>
+      <rect x="12" y="96" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#27AE6066" stroke-width="0.8"/>
+      <text x="68" y="108" text-anchor="middle" font-size="9" font-weight="600" fill="#7ee07e">Dev + CI/CD</text>
+      <text x="68" y="120" text-anchor="middle" font-size="8" fill="#559955">no mocks needed</text>
+      <!-- Arrow group -->
+      <rect x="138" y="72" width="44" height="36" rx="5" fill="#1a2b1a" stroke="#27AE60" stroke-width="0.8"/>
+      <text x="160" y="84" text-anchor="middle" font-size="8" font-weight="600" fill="#27AE60">daily</text>
+      <text x="160" y="95" text-anchor="middle" font-size="8" fill="#27AE60">sync</text>
+      <text x="160" y="106" text-anchor="middle" font-size="7" fill="#559955">→</text>
+      <line x1="132" y1="90" x2="138" y2="90" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ag1)" class="anim-fwd"/>
+      <line x1="182" y1="90" x2="186" y2="90" stroke="#27AE60" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ag1)" class="anim-fwd" style="animation-delay:.3s"/>
+      <!-- Internal zone -->
+      <rect x="188" y="4" width="128" height="172" rx="8" fill="#0e1d2e" stroke="#1B4F72" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="252" y="18" text-anchor="middle" font-size="9" fill="#5B8FC9" font-weight="600">INTERNAL</text>
+      <rect x="196" y="24" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#1B4F7266" stroke-width="0.8"/>
+      <text x="252" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">Angular shell</text>
+      <text x="252" y="48" text-anchor="middle" font-size="8" fill="#4a7aaa">auth, classified views</text>
+      <rect x="196" y="60" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#1B4F7266" stroke-width="0.8"/>
+      <text x="252" y="72" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">C# microservices</text>
+      <text x="252" y="84" text-anchor="middle" font-size="8" fill="#4a7aaa">sensitive business rules</text>
+      <rect x="196" y="96" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#1B4F7266" stroke-width="0.8"/>
+      <text x="252" y="108" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">RabbitMQ + GW</text>
+      <text x="252" y="120" text-anchor="middle" font-size="8" fill="#4a7aaa">stays fully internal</text>
+      <rect x="196" y="132" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#1B4F7266" stroke-width="0.8"/>
+      <text x="252" y="144" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">K8s / Docker / ArgoCD</text>
+      <text x="252" y="156" text-anchor="middle" font-size="8" fill="#4a7aaa">internal registry</text>
+    </svg>
+  </div>
+  <div class="card-footer">
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#27AE60">Best for</div>
+      <div class="foot-txt">UI libs, analytics projections, zero-sensitive utilities</div>
+    </div>
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#E67E22">❓ Team question</div>
+      <div class="foot-txt">How many services are actually 100% clean?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 02 SPLIT SERVICE ═════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr" style="background:#0e1d2e">
+    <span class="num" style="background:#1B4F72;color:#fff">02</span>
+    <span class="card-title">Split Into Two Microservices</span>
+    <span class="tag" style="background:#1B4F7222;color:#5B8FC9;border:1px solid #1B4F7244">Split</span>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-label">Data / code flow</div>
+    <svg class="flow" viewBox="0 0 320 180">
+      <defs>
+        <marker id="ab2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#185FA5" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="ab2b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#1B4F72" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- External -->
+      <rect x="4" y="4" width="128" height="172" rx="8" fill="#1a2414" stroke="#E67E22" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="68" y="18" text-anchor="middle" font-size="9" fill="#E67E22" font-weight="600">EXTERNAL</text>
+      <!-- Service ext half box -->
+      <rect x="10" y="22" width="116" height="76" rx="6" fill="#1a1808" stroke="#E67E2266" stroke-width="1"/>
+      <text x="68" y="35" text-anchor="middle" font-size="8" font-weight="600" fill="#f0a060">Service — ext half</text>
+      <rect x="14" y="40" width="50" height="26" rx="4" fill="#0D1B2A" stroke="#E67E2255" stroke-width="0.7"/>
+      <text x="39" y="51" text-anchor="middle" font-size="8" font-weight="600" fill="#f0a060">Read side</text>
+      <text x="39" y="61" text-anchor="middle" font-size="7" fill="#a06030">queries/views</text>
+      <rect x="72" y="40" width="50" height="26" rx="4" fill="#0D1B2A" stroke="#E67E2255" stroke-width="0.7"/>
+      <text x="97" y="51" text-anchor="middle" font-size="8" font-weight="600" fill="#f0a060">Projections</text>
+      <text x="97" y="61" text-anchor="middle" font-size="7" fill="#a06030">denormalised</text>
+      <rect x="14" y="72" width="108" height="22" rx="4" fill="#0D1B2A" stroke="#E67E2255" stroke-width="0.7"/>
+      <text x="68" y="87" text-anchor="middle" font-size="8" fill="#f0a060">Angular remote module</text>
+      <rect x="14" y="100" width="108" height="22" rx="4" fill="#0D1B2A" stroke="#E67E2255" stroke-width="0.7"/>
+      <text x="68" y="115" text-anchor="middle" font-size="8" fill="#f0a060">Dev + CI/CD pipeline</text>
+      <!-- Arrow channel -->
+      <rect x="138" y="60" width="44" height="50" rx="5" fill="#0e1520" stroke="#185FA5" stroke-width="0.8"/>
+      <text x="160" y="75" text-anchor="middle" font-size="8" font-weight="600" fill="#185FA5">events</text>
+      <text x="160" y="86" text-anchor="middle" font-size="7" fill="#185FA5">batched</text>
+      <text x="160" y="97" text-anchor="middle" font-size="7" fill="#556677">24h lag</text>
+      <text x="160" y="108" text-anchor="middle" font-size="7" fill="#556677">→</text>
+      <line x1="132" y1="88" x2="138" y2="88" stroke="#185FA5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ab2)" class="anim-fwd"/>
+      <line x1="182" y1="88" x2="186" y2="88" stroke="#185FA5" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ab2)" class="anim-fwd" style="animation-delay:.4s"/>
+      <!-- Internal -->
+      <rect x="188" y="4" width="128" height="172" rx="8" fill="#0e1d2e" stroke="#1B4F72" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="252" y="18" text-anchor="middle" font-size="9" fill="#5B8FC9" font-weight="600">INTERNAL</text>
+      <rect x="194" y="22" width="116" height="76" rx="6" fill="#0a141e" stroke="#1B4F7266" stroke-width="1"/>
+      <text x="252" y="35" text-anchor="middle" font-size="8" font-weight="600" fill="#7aafe0">Service — int half</text>
+      <rect x="198" y="40" width="50" height="26" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="223" y="51" text-anchor="middle" font-size="8" font-weight="600" fill="#7aafe0">Write side</text>
+      <text x="223" y="61" text-anchor="middle" font-size="7" fill="#4a7aaa">commands</text>
+      <rect x="256" y="40" width="50" height="26" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="281" y="51" text-anchor="middle" font-size="8" font-weight="600" fill="#7aafe0">Event store</text>
+      <text x="281" y="61" text-anchor="middle" font-size="7" fill="#4a7aaa">produces events</text>
+      <!-- internal arrow from event store down -->
+      <line x1="281" y1="68" x2="281" y2="80" stroke="#1B4F72" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ab2b)" class="anim-pulse"/>
+      <rect x="198" y="74" width="108" height="22" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="252" y="89" text-anchor="middle" font-size="8" fill="#7aafe0">RabbitMQ (internal)</text>
+      <rect x="198" y="100" width="108" height="22" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="252" y="115" text-anchor="middle" font-size="8" fill="#7aafe0">Angular shell + GW</text>
+    </svg>
+  </div>
+  <div class="card-footer">
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#27AE60">Best for</div>
+      <div class="foot-txt">Services with a clear read/write domain boundary</div>
+    </div>
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#E67E22">❓ Team question</div>
+      <div class="foot-txt">Can we find a clean boundary, or will the split be leaky?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 03 INTERFACES NUGET ══════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr" style="background:#1a0e2e">
+    <span class="num" style="background:#8E44AD;color:#fff">03</span>
+    <span class="card-title">Interfaces-Only NuGet</span>
+    <span class="tag" style="background:#8E44AD22;color:#BE7FDD;border:1px solid #8E44AD44">.NET</span>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-label">Data / code flow</div>
+    <svg class="flow" viewBox="0 0 320 180">
+      <defs>
+        <marker id="ap3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#8E44AD" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="ap3r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#8E44AD" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- External -->
+      <rect x="4" y="4" width="128" height="172" rx="8" fill="#160e20" stroke="#E67E22" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="68" y="18" text-anchor="middle" font-size="9" fill="#E67E22" font-weight="600">EXTERNAL</text>
+      <rect x="12" y="24" width="112" height="28" rx="5" fill="#0D1B2A" stroke="#8E44AD55" stroke-width="0.8"/>
+      <text x="68" y="35" text-anchor="middle" font-size="9" font-weight="600" fill="#BE7FDD">C# ext service</text>
+      <text x="68" y="46" text-anchor="middle" font-size="8" fill="#7a4aaa">implements via mock</text>
+      <rect x="12" y="58" width="112" height="28" rx="5" fill="#0D1B2A" stroke="#8E44AD55" stroke-width="0.8"/>
+      <text x="68" y="69" text-anchor="middle" font-size="9" font-weight="600" fill="#BE7FDD">Angular frontend</text>
+      <text x="68" y="80" text-anchor="middle" font-size="8" fill="#7a4aaa">typed client from interface</text>
+      <!-- NuGet received box -->
+      <rect x="10" y="92" width="116" height="50" rx="6" fill="#1a0e24" stroke="#8E44AD" stroke-width="1.2"/>
+      <text x="68" y="106" text-anchor="middle" font-size="9" font-weight="600" fill="#BE7FDD">NuGet received</text>
+      <rect x="16" y="112" width="104" height="22" rx="4" fill="#0D1B2A" stroke="#8E44AD55" stroke-width="0.7"/>
+      <text x="68" y="122" text-anchor="middle" font-size="8" fill="#BE7FDD" font-family="monospace">Company.Contracts</text>
+      <text x="68" y="132" text-anchor="middle" font-size="7" fill="#7a4aaa">interfaces only</text>
+      <!-- Arrow: internal → external (reversed) -->
+      <rect x="138" y="78" width="44" height="36" rx="5" fill="#160e20" stroke="#8E44AD" stroke-width="0.8"/>
+      <text x="160" y="91" text-anchor="middle" font-size="8" font-weight="600" fill="#8E44AD">NuGet</text>
+      <text x="160" y="102" text-anchor="middle" font-size="7" fill="#7a4aaa">← interface</text>
+      <text x="160" y="113" text-anchor="middle" font-size="7" fill="#556677">only</text>
+      <!-- arrow goes right-to-left -->
+      <line x1="138" y1="96" x2="130" y2="96" stroke="#8E44AD" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ap3)" class="anim-rev"/>
+      <line x1="186" y1="96" x2="182" y2="96" stroke="#8E44AD" stroke-width="1.5" stroke-dasharray="4 3" class="anim-rev" style="animation-delay:.3s"/>
+      <!-- Internal -->
+      <rect x="188" y="4" width="128" height="172" rx="8" fill="#0e1d2e" stroke="#1B4F72" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="252" y="18" text-anchor="middle" font-size="9" fill="#5B8FC9" font-weight="600">INTERNAL</text>
+      <rect x="194" y="24" width="116" height="50" rx="6" fill="#1a0e24" stroke="#8E44AD" stroke-width="1.2"/>
+      <text x="252" y="38" text-anchor="middle" font-size="9" font-weight="600" fill="#BE7FDD">IMyService.cs</text>
+      <text x="252" y="50" text-anchor="middle" font-size="8" fill="#7a4aaa">interface definition</text>
+      <text x="252" y="62" text-anchor="middle" font-size="8" fill="#7a4aaa">published as NuGet ↗</text>
+      <!-- Real impl -->
+      <rect x="194" y="80" width="116" height="50" rx="6" fill="#1e0808" stroke="#E74C3C" stroke-width="1.5"/>
+      <text x="252" y="94" text-anchor="middle" font-size="9" font-weight="600" fill="#f07070">MyService.cs</text>
+      <text x="252" y="106" text-anchor="middle" font-size="8" fill="#E74C3C">real implementation</text>
+      <text x="252" y="118" text-anchor="middle" font-size="8" fill="#E74C3C" class="anim-pulse">🔒 NEVER leaves</text>
+      <!-- arrow: interface publishes out -->
+      <line x1="252" y1="74" x2="186" y2="90" stroke="#8E44AD" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ap3)"/>
+      <rect x="196" y="136" width="112" height="28" rx="5" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.8"/>
+      <text x="252" y="152" text-anchor="middle" font-size="8" fill="#7aafe0">GW + RabbitMQ (internal)</text>
+    </svg>
+  </div>
+  <div class="card-footer">
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#27AE60">Best for</div>
+      <div class="foot-txt">Stable APIs — internal team designs contract</div>
+    </div>
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#E67E22">❓ Team question</div>
+      <div class="foot-txt">Who keeps the mocks realistic as impl evolves?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 04 SHADOW MODELS ══════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr" style="background:#2a1a08">
+    <span class="num" style="background:#E67E22;color:#fff">04</span>
+    <span class="card-title">Source-Generated Shadow Models</span>
+    <span class="tag" style="background:#E67E2222;color:#E67E22;border:1px solid #E67E2244">C# gen</span>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-label">Data / code flow</div>
+    <svg class="flow" viewBox="0 0 320 180">
+      <defs>
+        <marker id="ao4" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#E67E22" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="ao4b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#E67E22" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="ao4r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#E67E22" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="ao4bl" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#1B4F72" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- External -->
+      <rect x="4" y="4" width="128" height="172" rx="8" fill="#1e1408" stroke="#E67E22" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="68" y="18" text-anchor="middle" font-size="9" fill="#E67E22" font-weight="600">EXTERNAL</text>
+      <!-- Shadow DTO box -->
+      <rect x="10" y="22" width="116" height="62" rx="6" fill="#241808" stroke="#E67E22" stroke-width="1.2"/>
+      <text x="68" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#f0a060">Shadow DTO (received)</text>
+      <rect x="14" y="42" width="108" height="34" rx="4" fill="#0D1B2A" stroke="#E67E2255" stroke-width="0.7"/>
+      <text x="68" y="55" text-anchor="middle" font-size="8" fill="#f0a060" font-family="monospace">OrderDto &#123;</text>
+      <text x="68" y="66" text-anchor="middle" font-size="8" fill="#f0a060" font-family="monospace">  Id, Date, Status</text>
+      <text x="68" y="73" text-anchor="middle" font-size="7" fill="#556677" font-family="monospace">  // [Sensitive] absent</text>
+      <rect x="12" y="90" width="112" height="24" rx="5" fill="#0D1B2A" stroke="#E67E2266" stroke-width="0.8"/>
+      <text x="68" y="106" text-anchor="middle" font-size="8" fill="#f0a060">External C# services</text>
+      <rect x="12" y="120" width="112" height="24" rx="5" fill="#0D1B2A" stroke="#E67E2266" stroke-width="0.8"/>
+      <text x="68" y="136" text-anchor="middle" font-size="8" fill="#f0a060">Angular frontend</text>
+      <!-- Arrow: DTOs flow out (right→left) -->
+      <rect x="138" y="72" width="44" height="40" rx="5" fill="#1e1408" stroke="#E67E22" stroke-width="0.8"/>
+      <text x="160" y="86" text-anchor="middle" font-size="8" font-weight="600" fill="#E67E22">shadow</text>
+      <text x="160" y="97" text-anchor="middle" font-size="7" fill="#E67E22">DTOs ←</text>
+      <text x="160" y="108" text-anchor="middle" font-size="7" fill="#556677">generated</text>
+      <line x1="138" y1="93" x2="130" y2="93" stroke="#E67E22" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ao4)" class="anim-rev"/>
+      <line x1="186" y1="93" x2="182" y2="93" stroke="#E67E22" stroke-width="1.5" stroke-dasharray="4 3" class="anim-rev" style="animation-delay:.35s"/>
+      <!-- Internal -->
+      <rect x="188" y="4" width="128" height="172" rx="8" fill="#0e1d2e" stroke="#1B4F72" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="252" y="18" text-anchor="middle" font-size="9" fill="#5B8FC9" font-weight="600">INTERNAL</text>
+      <!-- Source model -->
+      <rect x="194" y="22" width="116" height="62" rx="6" fill="#0e1520" stroke="#1B4F72" stroke-width="1.2"/>
+      <text x="252" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">Source model (full)</text>
+      <rect x="198" y="42" width="108" height="34" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="252" y="55" text-anchor="middle" font-size="8" fill="#7aafe0" font-family="monospace">Order &#123;</text>
+      <text x="252" y="66" text-anchor="middle" font-size="8" fill="#7aafe0" font-family="monospace">  Id, Date, Status</text>
+      <text x="252" y="74" text-anchor="middle" font-size="8" fill="#E74C3C" font-family="monospace">  [Sensitive] TargetId</text>
+      <!-- Generator -->
+      <rect x="194" y="90" width="116" height="48" rx="6" fill="#241808" stroke="#E67E22" stroke-width="1.5"/>
+      <text x="252" y="106" text-anchor="middle" font-size="9" font-weight="600" fill="#f0a060">.NET source generator</text>
+      <text x="252" y="118" text-anchor="middle" font-size="8" fill="#a06030">reads [Sensitive] attrs</text>
+      <text x="252" y="130" text-anchor="middle" font-size="8" fill="#a06030">strips → outputs DTOs</text>
+      <!-- arrow model → generator -->
+      <line x1="252" y1="84" x2="252" y2="88" stroke="#1B4F72" stroke-width="1.5" marker-end="url(#ao4bl)" class="anim-pulse"/>
+      <!-- arrow generator → sync channel -->
+      <line x1="194" y1="110" x2="184" y2="97" stroke="#E67E22" stroke-width="1.2" stroke-dasharray="3 2" marker-end="url(#ao4)"/>
+      <rect x="196" y="144" width="112" height="24" rx="5" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.8"/>
+      <text x="252" y="160" text-anchor="middle" font-size="8" fill="#7aafe0">C# services (full models)</text>
+    </svg>
+  </div>
+  <div class="card-footer">
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#27AE60">Best for</div>
+      <div class="foot-txt">Clean domain models with [Sensitive] at property level</div>
+    </div>
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#E67E22">❓ Team question</div>
+      <div class="foot-txt">Are sensitive + non-sensitive fields cleanly separated?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 05 DICTIONARY MASKING ════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr" style="background:#0a1e1a">
+    <span class="num" style="background:#16A085;color:#fff">05</span>
+    <span class="card-title">Shared Dictionary Masking</span>
+    <span class="tag" style="background:#16A08522;color:#1DC9A4;border:1px solid #16A08544">Masking</span>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-label">Data / code flow</div>
+    <svg class="flow" viewBox="0 0 320 180">
+      <defs>
+        <marker id="at5" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#16A085" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="at5r" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#16A085" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- External -->
+      <rect x="4" y="4" width="128" height="172" rx="8" fill="#081814" stroke="#E67E22" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="68" y="18" text-anchor="middle" font-size="9" fill="#E67E22" font-weight="600">EXTERNAL</text>
+      <!-- Alias code -->
+      <rect x="10" y="22" width="116" height="54" rx="6" fill="#0a1e1a" stroke="#16A085" stroke-width="1.2"/>
+      <text x="68" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#1DC9A4">C# code (aliases)</text>
+      <rect x="14" y="42" width="108" height="26" rx="4" fill="#0D1B2A" stroke="#16A08555" stroke-width="0.7"/>
+      <text x="68" y="53" text-anchor="middle" font-size="8" fill="#1DC9A4" font-family="monospace">EntityA.fieldX</text>
+      <text x="68" y="63" text-anchor="middle" font-size="8" fill="#1DC9A4" font-family="monospace">operationY(paramZ)</text>
+      <!-- Angular aliases -->
+      <rect x="12" y="82" width="112" height="30" rx="5" fill="#0D1B2A" stroke="#16A08566" stroke-width="0.8"/>
+      <text x="68" y="94" text-anchor="middle" font-size="8" font-weight="600" fill="#1DC9A4">Angular template</text>
+      <text x="68" y="105" text-anchor="middle" font-size="8" fill="#0E7A60" font-family="monospace">&#123;&#123; entity.aliasField &#125;&#125;</text>
+      <!-- Dict received -->
+      <rect x="10" y="118" width="116" height="40" rx="6" fill="#0a1e1a" stroke="#16A085" stroke-width="1.2"/>
+      <text x="68" y="132" text-anchor="middle" font-size="9" font-weight="600" fill="#1DC9A4">Dictionary (received)</text>
+      <text x="68" y="145" text-anchor="middle" font-size="8" fill="#0E7A60">EntityA → ? | fieldX → ?</text>
+      <text x="68" y="155" text-anchor="middle" font-size="7" fill="#446655">real names unknown</text>
+      <!-- Arrow channel: 2 flows -->
+      <rect x="138" y="56" width="44" height="70" rx="5" fill="#081814" stroke="#16A085" stroke-width="0.8"/>
+      <text x="160" y="72" text-anchor="middle" font-size="7" font-weight="600" fill="#16A085">dict ←</text>
+      <text x="160" y="83" text-anchor="middle" font-size="7" fill="#16A085">int. publishes</text>
+      <line x1="138" y1="78" x2="130" y2="78" stroke="#16A085" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#at5)" class="anim-rev"/>
+      <line x1="186" y1="78" x2="182" y2="78" stroke="#16A085" stroke-width="1.5" stroke-dasharray="4 3" class="anim-rev" style="animation-delay:.3s"/>
+      <text x="160" y="100" text-anchor="middle" font-size="7" font-weight="600" fill="#16A085">code →</text>
+      <text x="160" y="111" text-anchor="middle" font-size="7" fill="#16A085">ext. syncs</text>
+      <line x1="132" y1="106" x2="138" y2="106" stroke="#16A085" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#at5)" class="anim-fwd"/>
+      <line x1="182" y1="106" x2="186" y2="106" stroke="#16A085" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#at5)" class="anim-fwd" style="animation-delay:.4s"/>
+      <!-- Internal -->
+      <rect x="188" y="4" width="128" height="172" rx="8" fill="#0e1d2e" stroke="#1B4F72" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="252" y="18" text-anchor="middle" font-size="9" fill="#5B8FC9" font-weight="600">INTERNAL</text>
+      <rect x="194" y="22" width="116" height="54" rx="6" fill="#0a141e" stroke="#1B4F72" stroke-width="1.2"/>
+      <text x="252" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">C# code (real names)</text>
+      <rect x="198" y="42" width="108" height="26" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="252" y="53" text-anchor="middle" font-size="8" fill="#7aafe0" font-family="monospace">MissileUnit.targetId</text>
+      <text x="252" y="63" text-anchor="middle" font-size="8" fill="#7aafe0" font-family="monospace">launchSequence(coords)</text>
+      <!-- Dictionary source -->
+      <rect x="194" y="82" width="116" height="58" rx="6" fill="#0a1e1a" stroke="#16A085" stroke-width="1.5"/>
+      <text x="252" y="96" text-anchor="middle" font-size="9" font-weight="600" fill="#1DC9A4">Dictionary (source)</text>
+      <text x="252" y="109" text-anchor="middle" font-size="8" fill="#0E7A60">EntityA = MissileUnit</text>
+      <text x="252" y="121" text-anchor="middle" font-size="8" fill="#0E7A60">fieldX = targetId</text>
+      <text x="252" y="133" text-anchor="middle" font-size="8" fill="#0E7A60">operationY = launchSeq</text>
+      <rect x="196" y="146" width="112" height="24" rx="5" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.8"/>
+      <text x="252" y="162" text-anchor="middle" font-size="8" fill="#7aafe0">RabbitMQ + GW (internal)</text>
+    </svg>
+  </div>
+  <div class="card-footer">
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#27AE60">Best for</div>
+      <div class="foot-txt">Classified terminology — codenames, entity IDs, endpoints</div>
+    </div>
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#E67E22">❓ Team question</div>
+      <div class="foot-txt">Is our concern terminology, or business logic?</div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══ 06 SHARED LIBRARY ════════════════════════════════════════════════ -->
+<div class="card">
+  <div class="card-hdr" style="background:#1e1008">
+    <span class="num" style="background:#D35400;color:#fff">06</span>
+    <span class="card-title">Shared npm / NuGet Library</span>
+    <span class="tag" style="background:#D3540022;color:#D35400;border:1px solid #D3540044">Lib</span>
+  </div>
+  <div class="diag-wrap">
+    <div class="diag-label">Data / code flow</div>
+    <svg class="flow" viewBox="0 0 320 180">
+      <defs>
+        <marker id="ad6" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#D35400" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+        <marker id="ad6b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="5" markerHeight="5" orient="auto">
+          <path d="M2 1L8 5L2 9" fill="none" stroke="#1B4F72" stroke-width="1.5" stroke-linecap="round"/>
+        </marker>
+      </defs>
+      <!-- External -->
+      <rect x="4" y="4" width="128" height="172" rx="8" fill="#1e1008" stroke="#D35400" stroke-width="1.5" stroke-dasharray="5 3"/>
+      <text x="68" y="16" text-anchor="middle" font-size="9" fill="#D35400" font-weight="600">EXTERNAL (library owner)</text>
+      <!-- Library source -->
+      <rect x="10" y="22" width="116" height="72" rx="6" fill="#241408" stroke="#D35400" stroke-width="1.5"/>
+      <text x="68" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#f07030">Shared library (source)</text>
+      <rect x="14" y="42" width="50" height="44" rx="4" fill="#0D1B2A" stroke="#D3540055" stroke-width="0.7"/>
+      <text x="39" y="57" text-anchor="middle" font-size="8" font-weight="600" fill="#f07030">Angular</text>
+      <text x="39" y="68" text-anchor="middle" font-size="7" fill="#904020">utils</text>
+      <text x="39" y="78" text-anchor="middle" font-size="7" fill="#904020">TS types</text>
+      <rect x="72" y="42" width="50" height="44" rx="4" fill="#0D1B2A" stroke="#D3540055" stroke-width="0.7"/>
+      <text x="97" y="57" text-anchor="middle" font-size="8" font-weight="600" fill="#f07030">NuGet</text>
+      <text x="97" y="68" text-anchor="middle" font-size="7" fill="#904020">C# helpers</text>
+      <text x="97" y="78" text-anchor="middle" font-size="7" fill="#904020">shared DTOs</text>
+      <!-- Registry ext -->
+      <rect x="12" y="100" width="112" height="28" rx="5" fill="#0D1B2A" stroke="#D3540066" stroke-width="0.8"/>
+      <text x="68" y="113" text-anchor="middle" font-size="8" font-weight="600" fill="#f07030">Private registry (ext)</text>
+      <text x="68" y="124" text-anchor="middle" font-size="7" fill="#904020">Verdaccio · Azure Artifacts</text>
+      <!-- External team badge -->
+      <rect x="12" y="134" width="112" height="24" rx="5" fill="#0D1B2A" stroke="#D3540066" stroke-width="0.8"/>
+      <text x="68" y="150" text-anchor="middle" font-size="8" fill="#f07030">External team owns this</text>
+      <!-- Arrow channel -->
+      <rect x="138" y="74" width="44" height="44" rx="5" fill="#1e1008" stroke="#D35400" stroke-width="0.8"/>
+      <text x="160" y="89" text-anchor="middle" font-size="8" font-weight="600" fill="#D35400">artifact</text>
+      <text x="160" y="100" text-anchor="middle" font-size="7" fill="#D35400">only →</text>
+      <text x="160" y="111" text-anchor="middle" font-size="7" fill="#556677">no src</text>
+      <line x1="132" y1="96" x2="138" y2="96" stroke="#D35400" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ad6)" class="anim-fwd"/>
+      <line x1="182" y1="96" x2="186" y2="96" stroke="#D35400" stroke-width="1.5" stroke-dasharray="4 3" marker-end="url(#ad6)" class="anim-fwd" style="animation-delay:.35s"/>
+      <!-- Internal -->
+      <rect x="188" y="4" width="128" height="172" rx="8" fill="#0e1d2e" stroke="#1B4F72" stroke-width="1" stroke-dasharray="5 3"/>
+      <text x="252" y="16" text-anchor="middle" font-size="9" fill="#5B8FC9" font-weight="600">INTERNAL (consumer)</text>
+      <!-- Angular internal -->
+      <rect x="194" y="22" width="116" height="54" rx="6" fill="#0a141e" stroke="#1B4F72" stroke-width="1.2"/>
+      <text x="252" y="36" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">Angular shell</text>
+      <rect x="198" y="42" width="108" height="26" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="252" y="55" text-anchor="middle" font-size="8" fill="#7aafe0" font-family="monospace">import &#123; Util &#125; from '@co/shared'</text>
+      <text x="252" y="63" text-anchor="middle" font-size="7" fill="#4a7aaa">compiled only — no source</text>
+      <!-- C# internal -->
+      <rect x="194" y="82" width="116" height="54" rx="6" fill="#0a141e" stroke="#1B4F72" stroke-width="1.2"/>
+      <text x="252" y="96" text-anchor="middle" font-size="9" font-weight="600" fill="#7aafe0">C# microservices</text>
+      <rect x="198" y="102" width="108" height="26" rx="4" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.7"/>
+      <text x="252" y="115" text-anchor="middle" font-size="8" fill="#7aafe0" font-family="monospace">using Company.Shared;</text>
+      <text x="252" y="123" text-anchor="middle" font-size="7" fill="#4a7aaa">versioned NuGet, no src</text>
+      <!-- Internal registry -->
+      <rect x="196" y="142" width="112" height="28" rx="5" fill="#0D1B2A" stroke="#1B4F7255" stroke-width="0.8"/>
+      <text x="252" y="154" text-anchor="middle" font-size="8" font-weight="600" fill="#7aafe0">Internal registry mirror</text>
+      <text x="252" y="165" text-anchor="middle" font-size="7" fill="#4a7aaa">Harbor / Azure Artifacts</text>
+      <!-- arrows registry → services -->
+      <line x1="252" y1="142" x2="252" y2="138" stroke="#1B4F72" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ad6b)" class="anim-pulse"/>
+      <line x1="240" y1="142" x2="240" y2="80" stroke="#1B4F72" stroke-width="1" stroke-dasharray="3 2" marker-end="url(#ad6b)" class="anim-pulse" style="animation-delay:.5s"/>
+    </svg>
+  </div>
+  <div class="card-footer">
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#27AE60">Best for</div>
+      <div class="foot-txt">UI components, TS types, C# helpers — 100% non-sensitive</div>
+    </div>
+    <div class="foot-block">
+      <div class="foot-lbl" style="color:#E67E22">❓ Team question</div>
+      <div class="foot-txt">How do we prevent sensitive logic from entering the library?</div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /grid -->
+</body>
+</html>
