@@ -1,0 +1,15 @@
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+workspaceStorage/
+globalStorage/
+History/
+chatLanguageModels.json
+agents-backup-*.tar.gz
+
+# handoff files: working memory between fresh contexts, not committed
+handoffs/
+
+# local snapshots of global config
+backups/

@@ -1,0 +1,11 @@
+{
+  "hooks": {
+    "UserPromptSubmit": [
+      {
+        "type": "command",
+        "command": "/home/arieljay/.copilot/hooks/scripts/prompt-guard.sh",
+        "timeout": 12
+      }
+    ]
+  }
+}

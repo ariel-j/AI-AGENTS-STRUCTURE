@@ -1,0 +1,315 @@
+{
+  "id": "be-agentic-v2",
+  "title": "be-agentic v2 (pm → team-lead → workers)",
+  "meta": {
+    "preCodeGate": "G2",
+    "credits": "AI credits",
+    "stageNodes": {
+      "1": "grill",
+      "2": "plan",
+      "3": "tw",
+      "4": "dev",
+      "5": "ver",
+      "6": "tst",
+      "7": "rev",
+      "8": "pr"
+    }
+  },
+  "layout": {
+    "perRow": 6,
+    "colW": 190
+  },
+  "agents": [
+    {
+      "id": "human",
+      "label": "Developer",
+      "family": "human",
+      "kind": "human"
+    },
+    {
+      "id": "pm",
+      "label": "pm",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "main"
+    },
+    {
+      "id": "team-lead",
+      "label": "team-lead",
+      "family": "claude",
+      "model": "Claude Sonnet 5.5",
+      "window": 200000,
+      "kind": "sub"
+    },
+    {
+      "id": "test-writer",
+      "label": "test-writer",
+      "family": "gpt",
+      "model": "GPT-6.1 Sol",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "developer",
+      "label": "developer",
+      "family": "claude",
+      "model": "Haiku / Sonnet / Opus by tier",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "verifier",
+      "label": "verifier",
+      "family": "claude",
+      "model": "Claude Haiku 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "tester",
+      "label": "tester",
+      "family": "claude",
+      "model": "Claude Haiku 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "reviewer",
+      "label": "reviewer",
+      "family": "gpt",
+      "model": "GPT-6.1 Sol",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "advisor",
+      "label": "advisor",
+      "family": "gpt",
+      "model": "planned",
+      "window": 200000,
+      "kind": "worker",
+      "planned": true
+    }
+  ],
+  "nodes": [
+    {
+      "id": "preflight",
+      "label": "0 Preflight",
+      "agent": "pm"
+    },
+    {
+      "id": "grill",
+      "label": "1 Grill + stories",
+      "agent": "pm"
+    },
+    {
+      "id": "G1",
+      "type": "gate",
+      "gate": "G1",
+      "label": "G1",
+      "sub": "stories"
+    },
+    {
+      "id": "plan",
+      "label": "2 Plan",
+      "agent": "pm"
+    },
+    {
+      "id": "G2",
+      "type": "gate",
+      "gate": "G2",
+      "label": "G2",
+      "sub": "plan"
+    },
+    {
+      "id": "setup",
+      "label": "3 Worktrees",
+      "agent": "team-lead"
+    },
+    {
+      "id": "tw",
+      "label": "3 Tests first",
+      "agent": "test-writer",
+      "perTask": true
+    },
+    {
+      "id": "dev",
+      "label": "4 Implement",
+      "agent": "developer",
+      "perTask": true
+    },
+    {
+      "id": "ver",
+      "label": "5 Verify",
+      "agent": "verifier",
+      "perTask": true
+    },
+    {
+      "id": "tst",
+      "label": "6 Test",
+      "agent": "tester",
+      "perTask": true
+    },
+    {
+      "id": "rev",
+      "label": "7 Review",
+      "agent": "reviewer",
+      "perTask": true
+    },
+    {
+      "id": "merge",
+      "label": "Merge to story",
+      "agent": "team-lead"
+    },
+    {
+      "id": "scheck",
+      "label": "Story check",
+      "agent": "reviewer"
+    },
+    {
+      "id": "pr",
+      "label": "8 Push + draft PR",
+      "agent": "team-lead"
+    },
+    {
+      "id": "G3",
+      "type": "gate",
+      "gate": "G3",
+      "label": "G3",
+      "sub": "PR"
+    },
+    {
+      "id": "live",
+      "type": "human",
+      "label": "Live test",
+      "agent": "human"
+    },
+    {
+      "id": "close",
+      "label": "Closeout",
+      "agent": "pm"
+    },
+    {
+      "id": "advisor",
+      "label": "Advisor",
+      "agent": "advisor",
+      "planned": true,
+      "near": "dev"
+    }
+  ],
+  "edges": [
+    {
+      "from": "preflight",
+      "to": "grill"
+    },
+    {
+      "from": "grill",
+      "to": "G1"
+    },
+    {
+      "from": "G1",
+      "to": "plan"
+    },
+    {
+      "from": "G1",
+      "to": "grill",
+      "loop": true,
+      "label": "rework"
+    },
+    {
+      "from": "plan",
+      "to": "G2"
+    },
+    {
+      "from": "G2",
+      "to": "setup"
+    },
+    {
+      "from": "setup",
+      "to": "tw"
+    },
+    {
+      "from": "tw",
+      "to": "dev"
+    },
+    {
+      "from": "dev",
+      "to": "ver"
+    },
+    {
+      "from": "ver",
+      "to": "tst"
+    },
+    {
+      "from": "ver",
+      "to": "dev",
+      "loop": true,
+      "label": "gates fail"
+    },
+    {
+      "from": "tst",
+      "to": "rev"
+    },
+    {
+      "from": "rev",
+      "to": "dev",
+      "loop": true,
+      "label": "max 3"
+    },
+    {
+      "from": "rev",
+      "to": "merge"
+    },
+    {
+      "from": "merge",
+      "to": "scheck"
+    },
+    {
+      "from": "scheck",
+      "to": "pr"
+    },
+    {
+      "from": "pr",
+      "to": "G3"
+    },
+    {
+      "from": "G3",
+      "to": "live"
+    },
+    {
+      "from": "live",
+      "to": "close"
+    },
+    {
+      "from": "close",
+      "to": "setup",
+      "loop": true,
+      "label": "fail: T n+1"
+    },
+    {
+      "from": "dev",
+      "to": "advisor",
+      "loop": true,
+      "planned": true,
+      "label": "stuck"
+    }
+  ],
+  "groups": [
+    {
+      "id": "task",
+      "label": "Per task (at most 2 [P] in parallel)",
+      "nodes": [
+        "tw",
+        "dev",
+        "ver",
+        "tst",
+        "rev"
+      ]
+    }
+  ],
+  "thresholds": {
+    "ctxWarn": 0.5,
+    "ctxDanger": 0.8
+  }
+}

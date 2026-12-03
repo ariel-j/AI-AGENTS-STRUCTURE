@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-Powered Development Team — Ariel Jay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+:root{
+  --bg:#0a0c10;--surface:#111318;--surface2:#1a1d24;--surface3:#22262f;
+  --border:rgba(255,255,255,0.07);--border2:rgba(255,255,255,0.13);--border3:rgba(255,255,255,0.2);
+  --accent:#4f8ef7;--accent2:#7c6df0;--accent3:#34c98a;
+  --text:#f0f2f7;--text2:#8b8fa8;--text3:#555870;--gold:#f0a030;--red:#e24b4a;
+}
+html,body{height:100%;background:var(--bg);color:var(--text);font-family:'DM Sans',sans-serif;}
+body{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:100vh;padding:16px;}
+
+/* DECK */
+#deck{width:100%;max-width:960px;min-height:580px;position:relative;border-radius:16px;border:0.5px solid var(--border2);background:var(--bg);outline:none;overflow:hidden;}
+
+/* SLIDES */
+.slide{display:none;width:100%;min-height:580px;padding:50px 64px 90px;flex-direction:column;justify-content:flex-start;position:relative;}
+.slide.active{display:flex;}
+.slide-enter{animation:slideIn 0.38s cubic-bezier(0.22,1,0.36,1) forwards;}
+.slide-exit{animation:slideOut 0.28s ease-in forwards;}
+@keyframes slideIn{from{opacity:0;transform:translateX(40px)}to{opacity:1;transform:translateX(0)}}
+@keyframes slideOut{from{opacity:1;transform:translateX(0)}to{opacity:0;transform:translateX(-40px)}}
+.slide-enter-back{animation:slideInBack 0.38s cubic-bezier(0.22,1,0.36,1) forwards;}
+@keyframes slideInBack{from{opacity:0;transform:translateX(-40px)}to{opacity:1;transform:translateX(0)}}
+
+/* TYPOGRAPHY */
+.slide-label{font-size:11px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--accent);margin-bottom:16px;}
+h1{font-family:'Syne',sans-serif;font-size:44px;font-weight:800;line-height:1.07;color:var(--text);margin-bottom:18px;max-width:700px;}
+h2{font-family:'Syne',sans-serif;font-size:28px;font-weight:700;color:var(--text);margin-bottom:22px;line-height:1.2;}
+.subtitle{font-size:16px;color:var(--text2);line-height:1.65;max-width:600px;margin-bottom:32px;font-weight:300;}
+
+/* TAGS */
+.tag-row{display:flex;gap:9px;flex-wrap:wrap;margin-top:8px;}
+.tag{font-size:12px;font-weight:500;padding:5px 13px;border-radius:20px;border:0.5px solid var(--border2);color:var(--text2);background:var(--surface2);}
+.tag.blue{border-color:rgba(79,142,247,.35);color:#7cb3ff;background:rgba(79,142,247,.1);}
+.tag.green{border-color:rgba(52,201,138,.35);color:#52d9a0;background:rgba(52,201,138,.1);}
+.tag.purple{border-color:rgba(124,109,240,.35);color:#a695f5;background:rgba(124,109,240,.1);}
+.tag.gold{border-color:rgba(240,160,48,.35);color:#f5bf6a;background:rgba(240,160,48,.1);}
+
+/* KPI */
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;}
+.kpi{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:20px;}
+.kpi-val{font-family:'Syne',sans-serif;font-size:34px;font-weight:800;color:var(--accent);display:block;margin-bottom:3px;}
+.kpi-label{font-size:12px;color:var(--text2);}
+
+/* INTERNAL LINK */
+.int-link{color:var(--accent);text-decoration:none;font-weight:500;cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:4px;opacity:.85;transition:opacity .15s;}
+.int-link:hover{opacity:1;}
+.int-link i{font-size:11px;}
+
+/* AGENT GRID */
+.agent-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;margin-top:4px;}
+.agent-card{background:var(--surface);border:0.5px solid var(--border);border-radius:9px;padding:12px 14px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;position:relative;}
+.agent-card:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-1px);}
+.agent-card.special{border-color:rgba(240,160,48,.3);}
+.agent-card.special .agent-name{color:var(--gold);}
+.agent-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.agent-role{font-size:10.5px;color:var(--text3);line-height:1.4;}
+.vote-badge{display:inline-block;font-size:10px;font-weight:600;padding:2px 7px;border-radius:10px;margin-top:6px;background:rgba(240,160,48,.15);color:var(--gold);border:0.5px solid rgba(240,160,48,.3);}
+.vote-badge.normal{background:rgba(139,143,168,.1);color:var(--text3);border-color:var(--border);}
+.expand-hint{position:absolute;top:8px;right:8px;font-size:9px;color:var(--text3);opacity:.6;}
+
+/* AGENT MODAL */
+#agent-modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);z-index:100;align-items:center;justify-content:center;}
+#agent-modal.open{display:flex;}
+.modal-box{background:var(--surface);border:0.5px solid var(--border2);border-radius:14px;padding:32px;max-width:480px;width:90%;position:relative;animation:modalIn .25s cubic-bezier(.22,1,.36,1);}
+@keyframes modalIn{from{opacity:0;transform:scale(.95) translateY(10px)}to{opacity:1;transform:scale(1) translateY(0)}}
+.modal-close{position:absolute;top:14px;right:14px;background:var(--surface2);border:0.5px solid var(--border2);color:var(--text2);width:28px;height:28px;border-radius:6px;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:14px;}
+.modal-close:hover{color:var(--text);}
+.modal-agent-name{font-family:'Syne',sans-serif;font-size:22px;font-weight:800;color:var(--text);margin-bottom:6px;}
+.modal-agent-tagline{font-size:13px;color:var(--text2);margin-bottom:18px;padding-bottom:18px;border-bottom:0.5px solid var(--border);}
+.modal-section{margin-bottom:14px;}
+.modal-section-title{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--text3);margin-bottom:8px;}
+.modal-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.modal-chip{font-size:11px;padding:3px 10px;border-radius:5px;background:var(--surface2);border:0.5px solid var(--border);color:var(--text2);}
+.modal-tools .modal-chip{border-color:rgba(79,142,247,.25);color:#7cb3ff;background:rgba(79,142,247,.07);}
+.modal-nav-link{display:inline-flex;align-items:center;gap:6px;margin-top:14px;font-size:12px;color:var(--accent);cursor:pointer;opacity:.85;}
+.modal-nav-link:hover{opacity:1;}
+
+/* PHASES WORKFLOW */
+.workflow-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px;}
+.phase-box{background:var(--surface);border:0.5px solid var(--border);border-radius:9px;padding:14px;cursor:pointer;transition:border-color .2s,background .2s,transform .15s;position:relative;}
+.phase-box:hover{border-color:var(--border2);background:var(--surface2);transform:translateY(-2px);}
+.phase-box.active-phase{border-color:rgba(79,142,247,.4);background:rgba(79,142,247,.06);}
+.phase-num{font-family:'Syne',sans-serif;font-size:11px;font-weight:700;color:var(--accent);margin-bottom:6px;}
+.phase-name{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);margin-bottom:4px;}
+.phase-short{font-size:11px;color:var(--text3);line-height:1.4;}
+.phase-detail{background:rgba(79,142,247,.05);border:0.5px solid rgba(79,142,247,.2);border-radius:9px;padding:16px;margin-top:14px;display:none;}
+.phase-detail.open{display:block;animation:fadeUp .25s ease;}
+@keyframes fadeUp{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+.phase-detail-title{font-family:'Syne',sans-serif;font-size:14px;font-weight:700;color:var(--text);margin-bottom:8px;}
+.phase-detail-list{font-size:12px;color:var(--text2);line-height:1.8;}
+.phase-detail-list li{margin-left:14px;}
+.phase-arrow{text-align:center;color:var(--text3);font-size:11px;display:flex;align-items:center;justify-content:center;padding-top:14px;}
+
+/* VOTING SIMULATOR */
+.vote-sim{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px;}
+.vote-panel{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:18px;}
+.vote-panel-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:12px;padding-bottom:10px;border-bottom:0.5px solid var(--border);}
+.voter-row{display:flex;justify-content:space-between;align-items:center;padding:6px 0;border-bottom:0.5px solid var(--border);font-size:12px;}
+.voter-row:last-child{border-bottom:none;}
+.voter-name{color:var(--text2);display:flex;align-items:center;gap:6px;}
+.voter-weight{font-size:10px;color:var(--text3);}
+.vote-toggle{width:36px;height:20px;border-radius:10px;border:0.5px solid var(--border2);background:var(--surface2);cursor:pointer;position:relative;transition:background .2s,border-color .2s;}
+.vote-toggle.on{background:var(--accent3);border-color:var(--accent3);}
+.vote-toggle::after{content:'';position:absolute;top:3px;left:3px;width:12px;height:12px;border-radius:50%;background:#fff;transition:transform .2s;}
+.vote-toggle.on::after{transform:translateX(16px);}
+.vote-result{background:var(--surface2);border-radius:8px;padding:16px;text-align:center;margin-top:12px;}
+.vote-count{font-family:'Syne',sans-serif;font-size:36px;font-weight:800;display:block;margin-bottom:4px;}
+.vote-status{font-size:13px;font-weight:500;}
+.vote-bar-wrap{background:var(--border);border-radius:4px;height:6px;margin:10px 0;}
+.vote-bar{height:6px;border-radius:4px;background:var(--accent);transition:width .4s cubic-bezier(.22,1,.36,1);}
+.vote-scenario-btns{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;}
+.scen-btn{font-size:11px;padding:5px 12px;border-radius:6px;border:0.5px solid var(--border2);background:var(--surface);color:var(--text2);cursor:pointer;transition:all .15s;}
+.scen-btn:hover{background:var(--surface2);color:var(--text);}
+.scen-btn.active{border-color:rgba(79,142,247,.4);color:#7cb3ff;background:rgba(79,142,247,.08);}
+
+/* GATE */
+.gate-row{display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;align-items:center;margin:22px 0;}
+.gate-box{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:16px;text-align:center;cursor:pointer;transition:border-color .2s,transform .15s;}
+.gate-box:hover{transform:translateY(-2px);border-color:var(--border2);}
+.gate-icon{font-size:22px;margin-bottom:9px;color:var(--accent);}
+.gate-title{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:7px;}
+.gate-items{font-size:11px;color:var(--text2);line-height:1.75;}
+.gate-arrow{text-align:center;color:var(--text3);font-size:18px;}
+
+.standards-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:9px;margin-top:14px;}
+.std-item{display:flex;align-items:flex-start;gap:11px;background:var(--surface);border:0.5px solid var(--border);border-radius:8px;padding:12px 14px;}
+.std-num{font-family:'Syne',sans-serif;font-size:15px;font-weight:800;color:var(--accent3);min-width:22px;}
+.std-text{font-size:12px;color:var(--text2);line-height:1.5;}
+.std-text strong{color:var(--text);font-weight:500;}
+
+/* HOOKS */
+.hooks-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:18px 0 20px;}
+.hook-card{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:16px;}
+.hook-name{font-family:'Syne',sans-serif;font-size:13px;font-weight:700;color:var(--text);margin-bottom:3px;}
+.hook-trigger{font-size:10.5px;color:var(--accent);margin-bottom:9px;}
+.hook-desc{font-size:11.5px;color:var(--text2);line-height:1.55;}
+.blocked-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px;}
+.blocked-chip{font-size:11px;font-family:monospace;padding:3px 9px;border-radius:5px;background:rgba(226,75,74,.1);border:0.5px solid rgba(226,75,74,.25);color:#f07878;}
+
+/* MEMORY */
+.mem-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:11px;margin:18px 0;}
+.mem-card{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:16px;}
+.mem-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);margin-bottom:7px;display:flex;align-items:center;gap:7px;}
+.mem-desc{font-size:11.5px;color:var(--text2);line-height:1.55;}
+.model-table{width:100%;border-collapse:collapse;margin-top:14px;font-size:12px;}
+.model-table th{text-align:left;color:var(--text3);font-weight:500;font-size:10px;letter-spacing:.08em;text-transform:uppercase;padding:0 12px 9px 0;border-bottom:0.5px solid var(--border);}
+.model-table td{padding:8px 12px 8px 0;color:var(--text2);border-bottom:0.5px solid var(--border);vertical-align:top;}
+.model-table td:first-child{color:var(--text);font-weight:500;}
+.model-chip{display:inline-block;font-size:11px;padding:3px 9px;border-radius:5px;background:rgba(79,142,247,.1);color:#7cb3ff;border:0.5px solid rgba(79,142,247,.25);font-weight:500;}
+.model-chip.thinking{background:rgba(240,160,48,.1);color:#f5bf6a;border-color:rgba(240,160,48,.3);}
+
+/* TWO COL */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:6px;}
+.info-block{background:var(--surface);border:0.5px solid var(--border);border-radius:10px;padding:16px;}
+.info-title{font-family:'Syne',sans-serif;font-size:12px;font-weight:700;color:var(--text);margin-bottom:9px;padding-bottom:9px;border-bottom:0.5px solid var(--border);}
+
+/* HIGHLIGHT */
+.highlight-box{background:rgba(79,142,247,.06);border:0.5px solid rgba(79,142,247,.2);border-radius:8px;padding:11px 15px;font-size:12px;color:var(--text2);margin-top:11px;line-height:1.55;}
+.highlight-box strong{color:#7cb3ff;font-weight:500;}
+
+/* SPRINT */
+.sprint-states{display:flex;flex-wrap:wrap;gap:5px;margin:14px 0 18px;align-items:center;}
+.ss-item{font-size:11px;font-weight:500;padding:5px 11px;border-radius:6px;background:var(--surface2);border:0.5px solid var(--border);color:var(--text2);}
+.ss-arrow{color:var(--text3);font-size:12px;}
+.ss-item.done{border-color:rgba(52,201,138,.3);color:var(--accent3);background:rgba(52,201,138,.07);}
+.priority-list{display:flex;flex-direction:column;gap:7px;margin-top:7px;}
+.prio-item{display:flex;align-items:center;gap:11px;padding:10px 14px;background:var(--surface);border:0.5px solid var(--border);border-radius:8px;font-size:12px;}
+.prio-dot{width:8px;height:8px;border-radius:50%;flex-shrink:0;}
+
+/* COMMANDMENTS */
+.commandments{display:grid;grid-template-columns:repeat(2,1fr);gap:7px;margin-top:4px;}
+.cmd-item{display:flex;gap:11px;align-items:flex-start;background:var(--surface);border:0.5px solid var(--border);border-radius:8px;padding:11px 13px;}
+.cmd-n{font-family:'Syne',sans-serif;font-size:11px;font-weight:800;color:var(--accent2);min-width:20px;}
+.cmd-text{font-size:11.5px;color:var(--text2);line-height:1.55;}
+.cmd-text b{color:var(--text);font-weight:500;}
+
+/* OUTRO */
+.outro-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:28px 0;}
+.os-card{background:var(--surface);border:0.5px solid var(--border);border-radius:12px;padding:24px;text-align:center;}
+.os-val{font-family:'Syne',sans-serif;font-size:40px;font-weight:800;display:block;margin-bottom:5px;}
+.os-val.blue{color:var(--accent);}
+.os-val.green{color:var(--accent3);}
+.os-val.purple{color:var(--accent2);}
+.os-label{font-size:12px;color:var(--text2);}
+.built-with{display:flex;gap:9px;flex-wrap:wrap;margin-top:18px;}
+.bw-tag{font-size:12px;padding:5px 13px;border-radius:6px;border:0.5px solid var(--border2);color:var(--text2);background:var(--surface);}
+
+/* DECO */
+.cover-deco{position:absolute;top:-90px;right:-90px;width:440px;height:440px;border-radius:50%;border:0.5px solid rgba(79,142,247,.07);pointer-events:none;}
+.cover-deco2{position:absolute;top:50px;right:50px;width:270px;height:270px;border-radius:50%;border:0.5px solid rgba(124,109,240,.08);pointer-events:none;}
+
+/* NAV */
+.nav-bar{position:absolute;bottom:0;left:0;right:0;display:flex;align-items:center;justify-content:space-between;padding:14px 26px;border-top:0.5px solid var(--border);background:rgba(10,12,16,.94);backdrop-filter:blur(8px);}
+.nav-btn{background:var(--surface);border:0.5px solid var(--border2);color:var(--text2);padding:8px 20px;border-radius:7px;cursor:pointer;font-size:12px;font-family:'DM Sans',sans-serif;font-weight:500;transition:all .15s;display:flex;align-items:center;gap:5px;}
+.nav-btn:hover{background:var(--surface2);color:var(--text);}
+.nav-btn:disabled{opacity:.3;cursor:default;}
+.progress-dots{display:flex;gap:5px;align-items:center;}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--border2);cursor:pointer;transition:all .2s;}
+.dot.active{background:var(--accent);width:20px;border-radius:3px;}
+.slide-counter{font-size:11px;color:var(--text3);min-width:46px;text-align:right;}
+
+#keyboard-hint{position:absolute;top:16px;right:18px;font-size:10px;color:var(--text3);display:flex;gap:7px;align-items:center;}
+.kkey{background:var(--surface2);border:0.5px solid var(--border2);border-radius:4px;padding:2px 7px;font-size:10px;color:var(--text3);}
+
+/* TOOLTIP */
+.tooltip{position:relative;display:inline-block;}
+.tooltip .tip{visibility:hidden;opacity:0;background:var(--surface3);border:0.5px solid var(--border2);color:var(--text2);font-size:11px;border-radius:6px;padding:6px 10px;position:absolute;bottom:calc(100% + 6px);left:50%;transform:translateX(-50%);white-space:nowrap;transition:opacity .15s;z-index:10;pointer-events:none;}
+.tooltip:hover .tip{visibility:visible;opacity:1;}
+</style>
+</head>
+<body>
+<div id="deck" tabindex="0">
+  <div id="keyboard-hint"><span class="kkey">←</span><span class="kkey">→</span><span style="margin-left:2px;">navigate</span></div>
+
+  <!-- SLIDE 0: COVER -->
+  <div class="slide active" id="s0">
+    <div class="cover-deco"></div><div class="cover-deco2"></div>
+    <div style="margin-top:42px;">
+      <p class="slide-label">AI Engineering · June 2026</p>
+      <h1>AI-Powered<br>Development Team</h1>
+      <p class="subtitle">A 14-agent engineering organization inside VS Code — with voting, approval gates, safety hooks, and quality standards that rival enterprise teams.</p>
+      <div class="tag-row">
+        <span class="tag blue tooltip">14 Agents<span class="tip">Click agent cards to explore each role</span></span>
+        <span class="tag green tooltip">8-Phase Workflow<span class="tip">Click any phase to expand details</span></span>
+        <span class="tag purple tooltip">Triple Review Gate<span class="tip">Tester → Code Reviewer → Architect</span></span>
+        <span class="tag gold tooltip">100% Human Merge Authority<span class="tip">Only Ariel merges — no exceptions</span></span>
+      </div>
+      <div style="margin-top:28px;display:flex;gap:16px;flex-wrap:wrap;">
+        <span class="int-link" onclick="goTo(1)"><i class="ti ti-users"></i> Meet the team →</span>
+        <span class="int-link" onclick="goTo(3)"><i class="ti ti-git-branch"></i> See the workflow →</span>
+        <span class="int-link" onclick="goTo(4)"><i class="ti ti-check"></i> Review gate →</span>
+        <span class="int-link" onclick="goTo(2)"><i class="ti ti-chart-bar"></i> Try voting simulator →</span>
+      </div>
+    </div>
+    <div class="kpi-row" style="margin-top:36px;">
+      <div class="kpi" style="cursor:pointer;" onclick="goTo(1)"><span class="kpi-val">14</span><span class="kpi-label">Specialized agents <span style="font-size:10px;color:var(--accent);">↗ explore</span></span></div>
+      <div class="kpi" style="cursor:pointer;" onclick="goTo(3)"><span class="kpi-val">8</span><span class="kpi-label">Workflow phases <span style="font-size:10px;color:var(--accent);">↗ explore</span></span></div>
+      <div class="kpi" style="cursor:pointer;" onclick="goTo(4)"><span class="kpi-val">3</span><span class="kpi-label">Review gates before merge <span style="font-size:10px;color:var(--accent);">↗ explore</span></span></div>
+    </div>
+  </div>
+
+  <!-- SLIDE 1: THE TEAM -->
+  <div class="slide" id="s1">
+    <p class="slide-label">The Team</p>
+    <h2>14 Specialized Agents <span style="font-size:13px;color:var(--text3);font-weight:400;font-family:'DM Sans',sans-serif;">— click any card to expand</span></h2>
+    <div class="agent-grid" id="agent-grid"></div>
+    <div style="margin-top:14px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(2)"><i class="ti ti-chart-bar"></i> See voting system →</span>
+      <span class="int-link" onclick="goTo(4)"><i class="ti ti-check"></i> See review gate →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 2: VOTING SIMULATOR -->
+  <div class="slide" id="s2">
+    <p class="slide-label">Governance</p>
+    <h2>Interactive Voting Simulator</h2>
+    <p style="font-size:13px;color:var(--text2);margin-bottom:14px;">Toggle agents on/off to see how votes accumulate. Need <strong style="color:var(--accent);">5 votes</strong> to proceed.</p>
+    <div style="margin-bottom:14px;">
+      <p style="font-size:11px;color:var(--text3);margin-bottom:8px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;">Quick scenarios:</p>
+      <div class="vote-scenario-btns" id="scen-btns">
+        <button class="scen-btn" onclick="applyScenario('arch_only')">Architect alone</button>
+        <button class="scen-btn" onclick="applyScenario('security')">Security vote</button>
+        <button class="scen-btn" onclick="applyScenario('arch_team')">Architecture team</button>
+        <button class="scen-btn" onclick="applyScenario('all')">Full team</button>
+        <button class="scen-btn" onclick="applyScenario('none')">Reset</button>
+      </div>
+    </div>
+    <div class="vote-sim">
+      <div class="vote-panel">
+        <div class="vote-panel-title">Voters</div>
+        <div id="voter-list"></div>
+      </div>
+      <div>
+        <div class="vote-panel">
+          <div class="vote-panel-title">Result</div>
+          <div class="vote-result">
+            <span class="vote-count" id="vote-count" style="color:var(--accent3);">0</span>
+            <div class="vote-bar-wrap"><div class="vote-bar" id="vote-bar" style="width:0%;"></div></div>
+            <span class="vote-status" id="vote-status" style="color:var(--text2);">No votes yet</span>
+          </div>
+          <div style="margin-top:14px;font-size:11.5px;color:var(--text2);line-height:1.7;padding-top:12px;border-top:0.5px solid var(--border);">
+            <div style="margin-bottom:5px;"><span style="color:var(--gold);font-weight:500;">Architect</span> = 3 votes (senior authority)</div>
+            <div style="margin-bottom:5px;">All other agents = 1 vote each</div>
+            <div><span style="color:var(--red);font-weight:500;">Below 5</span> → escalated to Ariel</div>
+          </div>
+        </div>
+        <div class="highlight-box" style="margin-top:10px;">
+          <strong>Architect veto</strong> — can block any decision violating architecture principles. Only Ariel overrides.
+        </div>
+        <div style="margin-top:10px;">
+          <span class="int-link" onclick="goTo(1)"><i class="ti ti-users"></i> Back to team →</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- SLIDE 3: WORKFLOW -->
+  <div class="slide" id="s3">
+    <p class="slide-label">Workflow</p>
+    <h2>8-Phase Sprint Workflow <span style="font-size:13px;color:var(--text3);font-weight:400;font-family:'DM Sans',sans-serif;">— click a phase to expand</span></h2>
+    <div class="workflow-grid" id="workflow-grid"></div>
+    <div id="phase-detail-panel" class="phase-detail" style="display:none;"></div>
+    <div style="margin-top:14px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(4)"><i class="ti ti-check"></i> Review gate detail →</span>
+      <span class="int-link" onclick="goTo(7)"><i class="ti ti-calendar"></i> Sprint structure →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 4: TRIPLE REVIEW GATE -->
+  <div class="slide" id="s4">
+    <p class="slide-label">Quality</p>
+    <h2>The Triple Review Gate</h2>
+    <p class="subtitle" style="margin-bottom:0;">Nothing enters the codebase without 3 independent approvals, in order. Click a gate to learn more.</p>
+    <div class="gate-row">
+      <div class="gate-box" onclick="openAgentModal('tester')">
+        <div class="gate-icon"><i class="ti ti-test-pipe"></i></div>
+        <div class="gate-title">Tester</div>
+        <div class="gate-items">Tests pass<br>Coverage met<br>Edge cases covered</div>
+        <div style="margin-top:8px;font-size:10px;color:var(--accent);opacity:.8;">click to expand ↗</div>
+      </div>
+      <div class="gate-arrow">→</div>
+      <div class="gate-box" onclick="openAgentModal('code_reviewer')">
+        <div class="gate-icon"><i class="ti ti-code"></i></div>
+        <div class="gate-title">Code Reviewer</div>
+        <div class="gate-items">Line-level quality<br>Security checks<br>Performance + readability</div>
+        <div style="margin-top:8px;font-size:10px;color:var(--accent);opacity:.8;">click to expand ↗</div>
+      </div>
+      <div class="gate-arrow">→</div>
+      <div class="gate-box" style="border-color:rgba(240,160,48,.3);cursor:pointer;" onclick="openAgentModal('architect')">
+        <div class="gate-icon" style="color:var(--gold);"><i class="ti ti-building-arch"></i></div>
+        <div class="gate-title" style="color:var(--gold);">Architect</div>
+        <div class="gate-items">Patterns + boundaries<br>Scalability reviewed<br>Final gate sign-off</div>
+        <div style="margin-top:8px;font-size:10px;color:var(--gold);opacity:.8;">click to expand ↗</div>
+      </div>
+    </div>
+    <div class="highlight-box">Only after all 3 approve → PR is created → <strong>only Ariel merges</strong></div>
+    <div class="standards-grid">
+      <div class="std-item"><span class="std-num">1</span><span class="std-text"><strong>Every task ships with tests</strong> — no exceptions</span></div>
+      <div class="std-item"><span class="std-num">2</span><span class="std-text"><strong>Every Angular component</strong> gets a Playwright E2E spec</span></div>
+      <div class="std-item"><span class="std-num">3</span><span class="std-text"><strong>Structured logging</strong> at all levels — INFO / DEBUG / WARN / ERROR</span></div>
+      <div class="std-item"><span class="std-num">4</span><span class="std-text"><strong>4 UX states always</strong> — Loading, Error, Empty, Success</span></div>
+    </div>
+    <div style="margin-top:12px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(5)"><i class="ti ti-shield"></i> Safety hooks →</span>
+      <span class="int-link" onclick="goTo(2)"><i class="ti ti-chart-bar"></i> Voting simulator →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 5: SAFETY HOOKS -->
+  <div class="slide" id="s5">
+    <p class="slide-label">Safety</p>
+    <h2>Automated Safety Hooks</h2>
+    <div class="hooks-grid">
+      <div class="hook-card"><div class="hook-name">SessionStart</div><div class="hook-trigger">Fires: new conversation begins</div><div class="hook-desc">Injects bug patterns and regression blacklist into agent memory. Agents never repeat known mistakes.</div></div>
+      <div class="hook-card"><div class="hook-name">PreToolUse</div><div class="hook-trigger">Fires: before any terminal command</div><div class="hook-desc">Intercepts and blocks all destructive commands before they can run. Zero accidents.</div></div>
+      <div class="hook-card"><div class="hook-name">PostToolUse</div><div class="hook-trigger">Fires: after every file edit</div><div class="hook-desc">Runs the linter (ESLint / Ruff / flake8) and feeds errors back as context automatically.</div></div>
+    </div>
+    <p style="font-size:12px;color:var(--text2);margin-bottom:9px;font-weight:500;">Blocked commands — these never execute:</p>
+    <div class="blocked-chips">
+      <span class="blocked-chip">rm -rf</span><span class="blocked-chip">rmdir</span><span class="blocked-chip">unlink</span>
+      <span class="blocked-chip">git push --force</span><span class="blocked-chip">git reset --hard</span>
+      <span class="blocked-chip">docker system prune</span><span class="blocked-chip">docker rm</span>
+      <span class="blocked-chip">kubectl delete</span><span class="blocked-chip">kubectl drain</span>
+      <span class="blocked-chip">terraform destroy</span><span class="blocked-chip">DROP TABLE</span>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(6)"><i class="ti ti-brain"></i> Memory system →</span>
+      <span class="int-link" onclick="goTo(4)"><i class="ti ti-check"></i> Review gate →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 6: MEMORY + ROUTING -->
+  <div class="slide" id="s6">
+    <p class="slide-label">Infrastructure</p>
+    <h2>Memory System & Model Routing</h2>
+    <div class="mem-grid">
+      <div class="mem-card"><div class="mem-title"><i class="ti ti-bug" style="font-size:14px;color:var(--accent);"></i> Bug patterns</div><div class="mem-desc">Trigger → Root cause → Prevention. Loaded every session automatically via the SessionStart hook.</div></div>
+      <div class="mem-card"><div class="mem-title"><i class="ti ti-forbid" style="font-size:14px;color:#f07878;"></i> Regression blacklist</div><div class="mem-desc">Behaviors that must never break. Each entry carries an active guardrail that all agents enforce.</div></div>
+      <div class="mem-card"><div class="mem-title"><i class="ti ti-notes" style="font-size:14px;color:var(--accent3);"></i> Workflow decisions</div><div class="mem-desc">Process decisions recorded with date, reason, applies-to, and review schedule for consistency.</div></div>
+    </div>
+    <table class="model-table">
+      <thead><tr><th>Agent</th><th>Model</th><th>Reasoning</th></tr></thead>
+      <tbody>
+        <tr><td>Architect</td><td><span class="model-chip thinking">Claude Sonnet 4 Thinking</span></td><td>Highest reasoning capability for design decisions</td></tr>
+        <tr><td>All specialists (×13)</td><td><span class="model-chip">Claude Sonnet 4</span></td><td>Balanced quality / speed for implementation tasks</td></tr>
+        <tr><td>Governance docs</td><td><span style="font-size:11px;color:var(--text3);">No model</span></td><td>Reference-only, never auto-invoked</td></tr>
+      </tbody>
+    </table>
+    <div style="margin-top:14px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(5)"><i class="ti ti-shield"></i> Safety hooks →</span>
+      <span class="int-link" onclick="goTo(1)"><i class="ti ti-users"></i> Back to team →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 7: SPRINT -->
+  <div class="slide" id="s7">
+    <p class="slide-label">Sprint Structure</p>
+    <h2>Sprint Cadence & Priorities</h2>
+    <div class="two-col">
+      <div>
+        <div class="info-block">
+          <div class="info-title">Task lifecycle</div>
+          <div class="sprint-states">
+            <span class="ss-item">Backlog</span><span class="ss-arrow">→</span>
+            <span class="ss-item">Planned</span><span class="ss-arrow">→</span>
+            <span class="ss-item">In Progress</span><span class="ss-arrow">→</span>
+            <span class="ss-item">In Review</span><span class="ss-arrow">→</span>
+            <span class="ss-item">PR Ready</span><span class="ss-arrow">→</span>
+            <span class="ss-item done">Merged ✓</span>
+          </div>
+          <div style="font-size:12px;color:var(--text2);line-height:1.75;">
+            <div>• <strong style="color:var(--text);font-weight:500;">2-week</strong> fixed duration (1 week for solo MVP)</div>
+            <div>• Early close allowed if all tasks done + regression passes</div>
+            <div>• <strong style="color:#f07878;font-weight:500;">Never extend</strong> — work moves to next sprint</div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <div class="info-block">
+          <div class="info-title">Priority levels</div>
+          <div class="priority-list">
+            <div class="prio-item"><div class="prio-dot" style="background:#e24b4a;"></div><div><div style="font-size:12px;color:var(--text);font-weight:500;">Critical</div><div style="font-size:11px;color:var(--text3);">Inserted into current sprint immediately</div></div></div>
+            <div class="prio-item"><div class="prio-dot" style="background:#ef9f27;"></div><div><div style="font-size:12px;color:var(--text);font-weight:500;">High</div><div style="font-size:11px;color:var(--text3);">Next available slot in current sprint</div></div></div>
+            <div class="prio-item"><div class="prio-dot" style="background:var(--accent);"></div><div><div style="font-size:12px;color:var(--text);font-weight:500;">Medium</div><div style="font-size:11px;color:var(--text3);">Normal sprint planning</div></div></div>
+            <div class="prio-item"><div class="prio-dot" style="background:var(--text3);"></div><div><div style="font-size:12px;color:var(--text);font-weight:500;">Low</div><div style="font-size:11px;color:var(--text3);">Backlog until capacity allows</div></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(3)"><i class="ti ti-git-branch"></i> Workflow phases →</span>
+      <span class="int-link" onclick="goTo(8)"><i class="ti ti-list-check"></i> Commandments →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 8: COMMANDMENTS -->
+  <div class="slide" id="s8">
+    <p class="slide-label">Principles</p>
+    <h2>The 10 Commandments</h2>
+    <div class="commandments">
+      <div class="cmd-item"><span class="cmd-n">01</span><span class="cmd-text"><b>Only the human merges</b> — AI proposes, human disposes</span></div>
+      <div class="cmd-item"><span class="cmd-n">02</span><span class="cmd-text"><b>Plan before code</b> — no cowboy commits</span></div>
+      <div class="cmd-item"><span class="cmd-n">03</span><span class="cmd-text"><b>Measure before optimizing</b> — baseline first, always</span></div>
+      <div class="cmd-item"><span class="cmd-n">04</span><span class="cmd-text"><b>Defense in depth</b> — multiple layers, no single point of failure</span></div>
+      <div class="cmd-item"><span class="cmd-n">05</span><span class="cmd-text"><b>Blameless post-mortems</b> — systems fail, not people</span></div>
+      <div class="cmd-item"><span class="cmd-n">06</span><span class="cmd-text"><b>Tests are non-negotiable</b> — catching bugs beats coverage %</span></div>
+      <div class="cmd-item"><span class="cmd-n">07</span><span class="cmd-text"><b>Destructive commands are blocked</b> — safety hooks prevent accidents</span></div>
+      <div class="cmd-item"><span class="cmd-n">08</span><span class="cmd-text"><b>Prompts are versioned like code</b> — every change tracked</span></div>
+      <div class="cmd-item"><span class="cmd-n">09</span><span class="cmd-text"><b>Error budgets are policy</b> — when depleted, reliability work first</span></div>
+      <div class="cmd-item"><span class="cmd-n">10</span><span class="cmd-text"><b>Docs stay close to code</b> — separate docs rot fast</span></div>
+    </div>
+    <div style="margin-top:14px;display:flex;gap:14px;">
+      <span class="int-link" onclick="goTo(9)"><i class="ti ti-arrow-right"></i> Closing →</span>
+      <span class="int-link" onclick="goTo(0)"><i class="ti ti-home"></i> Back to cover →</span>
+    </div>
+  </div>
+
+  <!-- SLIDE 9: OUTRO -->
+  <div class="slide" id="s9">
+    <div style="margin-top:28px;">
+      <p class="slide-label">Results</p>
+      <h1 style="font-size:36px;max-width:100%;">One developer.<br>Fourteen AI experts.<br>Zero shortcuts.</h1>
+    </div>
+    <div class="outro-stats">
+      <div class="os-card" style="cursor:pointer;" onclick="goTo(1)"><span class="os-val blue">14</span><span class="os-label">Expert agents <span style="color:var(--accent);font-size:10px;">↗ explore</span></span></div>
+      <div class="os-card" style="cursor:pointer;" onclick="goTo(4)"><span class="os-val green">3</span><span class="os-label">Reviews before any merge <span style="color:var(--accent);font-size:10px;">↗ explore</span></span></div>
+      <div class="os-card"><span class="os-val purple">1</span><span class="os-label">Human — the final authority</span></div>
+    </div>
+    <div style="font-size:13px;color:var(--text2);margin-bottom:11px;font-weight:500;">Built with:</div>
+    <div class="built-with">
+      <span class="bw-tag">GitHub Copilot</span>
+      <span class="bw-tag">Claude Sonnet 4</span>
+      <span class="bw-tag">VS Code Agent Mode</span>
+      <span class="bw-tag">Skill system (.skill files)</span>
+      <span class="bw-tag">TEAM-WORKFLOW.md</span>
+    </div>
+    <div style="margin-top:18px;display:flex;gap:14px;flex-wrap:wrap;">
+      <span class="int-link" onclick="goTo(0)"><i class="ti ti-home"></i> Back to start →</span>
+      <span class="int-link" onclick="goTo(2)"><i class="ti ti-chart-bar"></i> Try voting simulator →</span>
+      <span class="int-link" onclick="goTo(3)"><i class="ti ti-git-branch"></i> Explore workflow →</span>
+    </div>
+  </div>
+
+  <!-- NAV BAR -->
+  <div class="nav-bar">
+    <button class="nav-btn" id="prev-btn" onclick="navigate(-1)" disabled><i class="ti ti-arrow-left"></i> Prev</button>
+    <div class="progress-dots" id="dots"></div>
+    <div style="display:flex;align-items:center;gap:14px;">
+      <span class="slide-counter" id="counter">1 / 10</span>
+      <button class="nav-btn" id="next-btn" onclick="navigate(1)">Next <i class="ti ti-arrow-right"></i></button>
+    </div>
+  </div>
+</div>
+
+<!-- AGENT MODAL -->
+<div id="agent-modal" onclick="closeModal(event)">
+  <div class="modal-box" id="modal-box">
+    <button class="modal-close" onclick="closeModalDirect()"><i class="ti ti-x"></i></button>
+    <div id="modal-content"></div>
+  </div>
+</div>
+
+<script>
+const AGENTS = {
+  architect:     { name:'Architect', tagline:'System design authority & final PR gate', weight:3, responsibilities:['System design & architecture decisions','Final PR gate — nothing merges without sign-off','Veto power over any decision violating principles','Task breakdown & complexity estimation','Tech debt identification & remediation planning'], tools:['search','codebase','usages','references'], notes:'Uses Claude Sonnet 4 Thinking for highest reasoning quality. Veto can only be overridden by Ariel.', slideLink:null },
+  pm:            { name:'PM', tagline:'UX, scope, timelines & business-to-tech translation', weight:1, responsibilities:['Intake card creation with Architect','MVP definition & feature prioritization','UX requirements & user flow design','Stakeholder communication & roadmap','Sprint capacity planning'], tools:['search','codebase'], notes:'Translates business requirements into engineering tasks. First agent to process any new request.', slideLink:null },
+  backend:       { name:'Backend', tagline:'APIs, business logic & structured logging', weight:1, responsibilities:['REST/gRPC API design and implementation','Business logic & domain modeling','Structured logging at all levels (Serilog)','xUnit tests for all business logic','EF Core migrations (always up + down)'], tools:['all tools'], notes:'Primary stack: C# / .NET microservices. Every function has structured logs. Every task ships with tests.', slideLink:null },
+  frontend:      { name:'Frontend', tagline:'Angular/React, UI components & accessibility', weight:1, responsibilities:['Angular standalone components (OnPush strategy)','4 mandatory UX states: Loading, Error, Empty, Success','Playwright E2E spec for every component','RxJS observables & signal-based state','Strict TypeScript — no any'], tools:['all tools'], notes:'Primary stack: Angular 20 + TypeScript. ViewEncapsulation.None for shared styles. CSS custom properties for theming.', slideLink:null },
+  devops:        { name:'DevOps', tagline:'CI/CD, Docker, Kubernetes & cost optimization', weight:1, responsibilities:['Azure DevOps pipelines & ArgoCD GitOps','Docker image builds & Helm chart management','Kubernetes namespace & resource config','Cost optimization across cloud resources','Infrastructure as code — nothing manual'], tools:['all tools'], notes:'Every deployment is idempotent. Rollback plan required before any change. Cost impact assessed on all infra decisions.', slideLink:null },
+  tester:        { name:'Tester', tagline:'Unit / integration / E2E — first review gate', weight:1, responsibilities:['First gate in triple review — must approve before Code Reviewer','Unit tests for all business logic','Integration tests for service boundaries','Playwright E2E for all Angular components','Regression suite at sprint start + end'], tools:['all tools'], notes:'No task is "Done" without passing the Tester gate. Meaningful coverage over high percentages — tests must catch real bugs.', slideLink:4 },
+  security:      { name:'Security', tagline:'STRIDE threat modeling & defensive hardening', weight:1, responsibilities:['STRIDE threat modeling before any code','Least privilege architecture & RBAC design','Secrets management — never in code/logs/URLs','Input validation at all system boundaries','Security headers: HSTS, CSP, X-Content-Type-Options'], tools:['search','codebase','usages','references'], notes:'Defensive partner to the Pentester. Models threats before suggesting mitigations. Always assumes breach.', slideLink:null },
+  pentester:     { name:'Pentester', tagline:'Offensive testing & red team assessments', weight:1, responsibilities:['6-phase methodology: recon → exploit → report','Business logic testing: race conditions, boundary values','Severity-rated findings with PoC code','Remediation steps included in every finding','SSRF, IDOR, RCE, injection pattern testing'], tools:['search','codebase','usages','references','fetch','web','terminal'], notes:'Tests only authorized systems. Offensive partner to the Security agent. Every finding includes a PoC and fix.', slideLink:null },
+  db_expert:     { name:'DB Expert', tagline:'Schema design, indexes & data integrity', weight:1, responsibilities:['Schema design with normalization & integrity constraints','Index strategy based on actual query patterns','EF Core migrations — always up + down','Deadlock prevention & transaction design','Query plan analysis with EXPLAIN'], tools:['all tools'], notes:'Data integrity comes first, then performance. Never finalizes a schema without thinking about scale.', slideLink:null },
+  tech_writer:   { name:'Tech Writer', tagline:'READMEs, ADRs, runbooks & API docs', weight:1, responsibilities:['README after every completed feature','Architecture Decision Records (ADRs)','Runbooks for all operational procedures','OpenAPI / Swagger documentation','Onboarding guides & change logs'], tools:['search','codebase'], notes:'Docs live close to code — separate docs rot fast. Every doc is actionable, not just descriptive.', slideLink:null },
+  code_reviewer: { name:'Code Reviewer', tagline:'Line-level PR review — second review gate', weight:1, responsibilities:['Second gate in triple review — after Tester, before Architect','Line-level correctness & logic review','Performance anti-pattern detection','Security smell identification','Readability & maintainability assessment'], tools:['search','codebase','usages','references'], notes:'Dynamic Risk Score system — STOP behavior triggered at risk threshold 7+. Every finding is severity-rated with a specific fix.', slideLink:4 },
+  data_engineer: { name:'Data Engineer', tagline:'Elasticsearch, Grafana, Prometheus & Jaeger', weight:1, responsibilities:['Elasticsearch query & aggregation design','Grafana dashboard creation (RED method)','Prometheus metrics & alerting rules','Jaeger + OpenTelemetry distributed tracing','ETL/ELT pipeline design — idempotent & resumable'], tools:['all tools'], notes:'Every pipeline is idempotent — run 2x = run 1x. If it runs, it should be measured. SLOs before alerting.', slideLink:null },
+  sre:           { name:'SRE', tagline:'SLOs, incidents, post-mortems & chaos engineering', weight:1, responsibilities:['SLO/SLA definition before building any alerting','Error budget policy — when depleted, reliability first','Incident response & blameless post-mortems','Chaos engineering & resilience testing','Capacity planning & toil reduction'], tools:['all tools'], notes:'Golden Signals: Latency (p99), Traffic (±3σ), Errors (rate), Saturation (CPU/memory). Alerts without SLOs = noise.', slideLink:null },
+  ml_ai:         { name:'ML / AI Eng.', tagline:'LLM integration, RAG & prompt optimization', weight:1, responsibilities:['LLM API integration & model selection','RAG pipeline design & vector search','Prompt engineering & version control','Token cost optimization & routing strategy','Embedding & semantic search infrastructure'], tools:['all tools'], notes:'Prompts are versioned like code — every change tracked. Measure quality before optimizing cost.', slideLink:null }
+};
+
+const AGENT_KEYS = ['architect','pm','backend','frontend','devops','tester','security','pentester','db_expert','tech_writer','code_reviewer','data_engineer','sre','ml_ai'];
+
+const PHASES = [
+  { num:'0', name:'Intake', short:'PM + Architect align', details:['PM + Architect produce the intake card together','Fields: title, type (feature/bug/debt), priority, description','Card must be approved before planning begins','High-priority items skip the queue — inserted immediately'] },
+  { num:'1', name:'Planning', short:'Multi-agent review', details:['Each relevant agent reviews from their own lens','Architecture, security, DB, and SRE weigh in on scope','Vote if there is disagreement (threshold: 5 votes)','Architect veto available if principles are violated'] },
+  { num:'2', name:'Breakdown', short:'Tasks + acceptance criteria', details:['Architect + implementers split work into S/M/L tasks','Each task: description, dependencies, acceptance criteria, required tests','No task is created without a clear "done" definition','Dependencies mapped so parallel work is possible'] },
+  { num:'3', name:'Sprint', short:'Capacity + assignment', details:['Pull tasks by priority into the 2-week sprint window','Assign a lead for each task (implementer + reviewer pair)','Critical items inserted immediately, medium via normal planning','Sprint is fixed — it never extends, work moves to next sprint'] },
+  { num:'4', name:'Implement', short:'Code + tests + logs', details:['One task at a time — agents wait for Ariel approval per task','Every task ships with unit + integration tests','Structured logs at every meaningful level (INFO/DEBUG/WARN/ERROR)','Approval gate between every task before proceeding'] },
+  { num:'5', name:'Review Gate', short:'Tester → Reviewer → Architect', details:['Three independent reviews in strict sequence','Tester: tests pass, coverage met, edge cases covered','Code Reviewer: line-level, security smells, performance, readability','Architect: patterns, boundaries, scalability — final sign-off'] },
+  { num:'6', name:'PR & Merge', short:'Only Ariel merges', details:['PR created only after all 3 gate reviewers approve','PR description auto-generated from task + review notes','Only Ariel has merge authority — no exceptions, no bypasses','Branch protection enforced — no direct commits to main'] },
+  { num:'7–8', name:'Regression + Retro', short:'Full suite + lessons learned', details:['Tester runs the full automated regression suite','Metrics reviewed: velocity, coverage, incidents, tech debt','Blameless retrospective — what worked, what to improve','Action items captured and added to next sprint backlog'] }
+];
+
+const VOTERS = [
+  { key:'architect', name:'Architect', weight:3, special:true },
+  { key:'pm',        name:'PM', weight:1 },
+  { key:'backend',   name:'Backend', weight:1 },
+  { key:'frontend',  name:'Frontend', weight:1 },
+  { key:'devops',    name:'DevOps', weight:1 },
+  { key:'tester',    name:'Tester', weight:1 },
+  { key:'security',  name:'Security', weight:1 },
+  { key:'pentester', name:'Pentester', weight:1 },
+  { key:'db_expert', name:'DB Expert', weight:1 },
+  { key:'sre',       name:'SRE', weight:1 }
+];
+
+const SCENARIOS = {
+  arch_only:  ['architect'],
+  security:   ['architect','security','pentester','backend'],
+  arch_team:  ['architect','backend','frontend','devops','sre','db_expert'],
+  all:        VOTERS.map(v=>v.key),
+  none:       []
+};
+
+// ── STATE ──
+const total = 10;
+let cur = 0;
+let voteState = {};
+let openPhase = null;
+VOTERS.forEach(v => voteState[v.key] = false);
+
+// ── DOTS ──
+const dotsEl = document.getElementById('dots');
+for(let i=0;i<total;i++){
+  const d=document.createElement('div');
+  d.className='dot'+(i===0?' active':'');
+  d.onclick=()=>goTo(i);
+  dotsEl.appendChild(d);
+}
+
+// ── NAVIGATION ──
+function goTo(n, dir){
+  if(n<0||n>=total||n===cur)return;
+  const outEl=document.getElementById('s'+cur);
+  const inEl =document.getElementById('s'+n);
+  const direction=(dir!==undefined)?dir:(n>cur?1:-1);
+  outEl.classList.add('slide-exit');
+  setTimeout(()=>{
+    outEl.classList.remove('active','slide-exit');
+    dotsEl.children[cur].classList.remove('active');
+    cur=n;
+    inEl.classList.add('active', direction>0?'slide-enter':'slide-enter-back');
+    setTimeout(()=>inEl.classList.remove('slide-enter','slide-enter-back'),400);
+    dotsEl.children[cur].classList.add('active');
+    document.getElementById('prev-btn').disabled=cur===0;
+    document.getElementById('next-btn').disabled=cur===total-1;
+    document.getElementById('counter').textContent=(cur+1)+' / '+total;
+  },200);
+}
+function navigate(dir){ goTo(cur+dir, dir); }
+
+document.getElementById('deck').addEventListener('keydown',e=>{
+  if(e.key==='ArrowRight')navigate(1);
+  if(e.key==='ArrowLeft') navigate(-1);
+  if(e.key==='Escape')closeModalDirect();
+});
+document.getElementById('deck').focus();
+
+// ── BUILD AGENT GRID ──
+const agentGrid=document.getElementById('agent-grid');
+AGENT_KEYS.forEach(key=>{
+  const a=AGENTS[key];
+  const card=document.createElement('div');
+  card.className='agent-card'+(key==='architect'?' special':'');
+  card.innerHTML=`
+    <div class="agent-name">${a.name}</div>
+    <div class="agent-role">${a.tagline}</div>
+    <span class="vote-badge${key==='architect'?'':' normal'}">${a.weight===3?'3 votes':'1 vote'}</span>
+    <span class="expand-hint">click ↗</span>`;
+  card.onclick=()=>openAgentModal(key);
+  agentGrid.appendChild(card);
+});
+
+// ── AGENT MODAL ──
+function openAgentModal(key){
+  const a=AGENTS[key];
+  const mc=document.getElementById('modal-content');
+  const respItems=a.responsibilities.map(r=>`<li style="margin-left:14px;margin-bottom:3px;">${r}</li>`).join('');
+  const toolChips=a.tools.map(t=>`<span class="modal-chip">${t}</span>`).join('');
+  const slideNavHtml=a.slideLink!=null?`<span class="modal-nav-link" onclick="closeModalDirect();goTo(${a.slideLink});"><i class="ti ti-arrow-right" style="font-size:12px;"></i> See in Review Gate slide</span>`:'';
+  mc.innerHTML=`
+    <div class="modal-agent-name">${a.name}</div>
+    <div class="modal-agent-tagline">${a.tagline} · <span style="color:var(--gold);">${a.weight} vote${a.weight>1?'s':''}</span></div>
+    <div class="modal-section">
+      <div class="modal-section-title">Responsibilities</div>
+      <ul style="font-size:12px;color:var(--text2);line-height:1.8;">${respItems}</ul>
+    </div>
+    <div class="modal-section">
+      <div class="modal-section-title">Tool access</div>
+      <div class="modal-chips modal-tools">${toolChips}</div>
+    </div>
+    <div style="margin-top:14px;padding-top:12px;border-top:0.5px solid var(--border);font-size:12px;color:var(--text2);line-height:1.6;">${a.notes}</div>
+    ${slideNavHtml}`;
+  document.getElementById('agent-modal').classList.add('open');
+}
+function closeModal(e){ if(e.target===document.getElementById('agent-modal'))closeModalDirect(); }
+function closeModalDirect(){ document.getElementById('agent-modal').classList.remove('open'); }
+
+// ── BUILD WORKFLOW ──
+const wgrid=document.getElementById('workflow-grid');
+PHASES.forEach((p,i)=>{
+  const box=document.createElement('div');
+  box.className='phase-box';
+  box.id='pbox-'+i;
+  box.innerHTML=`<div class="phase-num">Phase ${p.num}</div><div class="phase-name">${p.name}</div><div class="phase-short">${p.short}</div>`;
+  box.onclick=()=>togglePhase(i,p);
+  wgrid.appendChild(box);
+});
+
+function togglePhase(i,p){
+  const panel=document.getElementById('phase-detail-panel');
+  const box=document.getElementById('pbox-'+i);
+  if(openPhase===i){ panel.style.display='none'; panel.classList.remove('open'); box.classList.remove('active-phase'); openPhase=null; return; }
+  document.querySelectorAll('.phase-box').forEach(b=>b.classList.remove('active-phase'));
+  openPhase=i;
+  box.classList.add('active-phase');
+  const items=p.details.map(d=>`<li style="margin-bottom:4px;">${d}</li>`).join('');
+  panel.innerHTML=`<div class="phase-detail-title">Phase ${p.num}: ${p.name}</div><ul class="phase-detail-list">${items}</ul>`;
+  panel.style.display='block';
+  panel.classList.remove('open');
+  setTimeout(()=>panel.classList.add('open'),10);
+}
+
+// ── VOTING SIMULATOR ──
+const voterList=document.getElementById('voter-list');
+VOTERS.forEach(v=>{
+  const row=document.createElement('div');
+  row.className='voter-row';
+  row.innerHTML=`
+    <span class="voter-name">
+      ${v.special?'<span style="color:var(--gold);font-weight:500;">':''}${v.name}${v.special?'</span>':''}
+      <span class="voter-weight">(${v.weight}v)</span>
+    </span>
+    <div class="vote-toggle" id="toggle-${v.key}" onclick="toggleVote('${v.key}')"></div>`;
+  voterList.appendChild(row);
+});
+
+function toggleVote(key){
+  voteState[key]=!voteState[key];
+  document.getElementById('toggle-'+key).classList.toggle('on',voteState[key]);
+  updateVoteResult();
+}
+
+function updateVoteResult(){
+  let total=0;
+  VOTERS.forEach(v=>{ if(voteState[v.key])total+=v.weight; });
+  const max=VOTERS.reduce((s,v)=>s+v.weight,0);
+  const pct=Math.min(100,Math.round((total/5)*100));
+  document.getElementById('vote-count').textContent=total;
+  document.getElementById('vote-bar').style.width=Math.min(100,Math.round((total/max)*100))+'%';
+  const statusEl=document.getElementById('vote-status');
+  const countEl=document.getElementById('vote-count');
+  if(total===0){ countEl.style.color='var(--text3)'; statusEl.textContent='No votes yet'; statusEl.style.color='var(--text3)'; document.getElementById('vote-bar').style.background='var(--border)'; }
+  else if(total<5){ countEl.style.color='var(--red)'; statusEl.textContent='Below threshold — escalate to Ariel'; statusEl.style.color='var(--red)'; document.getElementById('vote-bar').style.background='var(--red)'; }
+  else{ countEl.style.color='var(--accent3)'; statusEl.textContent='Threshold met — proceed ✓'; statusEl.style.color='var(--accent3)'; document.getElementById('vote-bar').style.background='var(--accent3)'; }
+}
+
+function applyScenario(name){
+  const keys=SCENARIOS[name]||[];
+  VOTERS.forEach(v=>{ voteState[v.key]=keys.includes(v.key); document.getElementById('toggle-'+v.key).classList.toggle('on',voteState[v.key]); });
+  document.querySelectorAll('.scen-btn').forEach(b=>b.classList.remove('active'));
+  event.target.classList.add('active');
+  updateVoteResult();
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Agent flow, live view</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header id="top">
+  <div class="brand"><b>Agent flow</b><span id="flowTitle" class="mute"></span></div>
+  <div id="tabs" class="tabs" aria-label="Workflow view">
+    <button type="button" data-flow="team-sprint" aria-pressed="false">Sprint</button>
+    <button type="button" data-flow="team-task" aria-pressed="false">Task</button>
+  </div>
+  <div class="ctl">
+    <label>Source
+      <select id="srcSel">
+        <option value="sim">Simulator</option>
+        <option value="file">Replay a file…</option>
+        <option value="live" id="liveOpt">Live (local server)</option>
+      </select>
+    </label>
+    <label id="scLbl">Scenario <select id="scSel"></select></label>
+    <label>Session
+      <select id="sesSel" title="Which Copilot session the live view follows">
+        <option value="newest">Newest</option>
+        <option value="all">All orchestrator runs</option>
+        <option value="any">Any chat</option>
+      </select>
+    </label>
+    <label>Repo
+      <select id="repoSel" title="Show only sessions started in this repo (any IDE window)">
+        <option value="all">All repos</option>
+      </select>
+    </label>
+    <button id="playBtn" title="Play / pause">Pause</button>
+    <button id="restartBtn" title="Restart">Restart</button>
+    <label>Speed
+      <select id="spdSel">
+        <option value="1">1x</option><option value="5">5x</option><option value="10">10x</option>
+        <option value="30" selected>30x</option><option value="60">60x</option><option value="120">120x</option><option value="300">300x</option>
+      </select>
+    </label>
+    <label id="flowLbl">Flow <select id="flowSel"></select></label>
+    <button id="flowFileBtn" title="Load a flow definition (JSON)">Load flow…</button>
+    <input id="flowFile" type="file" accept=".json,application/json" hidden>
+    <input id="evFile" type="file" accept=".jsonl,.json,.log,text/plain" multiple hidden>
+    <span id="pill" class="pill">ready</span>
+  </div>
+  <div id="chips" class="chips"></div>
+  <div id="stats" class="stats"></div>
+</header>
+
+<main>
+  <section id="stage">
+    <div id="banner" class="banner" hidden></div>
+    <div id="svgWrap"><svg id="flowSvg" role="img" aria-label="Workflow stages with live agent status"></svg></div>
+    <div id="scrubRow" class="scrub">
+      <span id="tNow" class="mono">0:00</span>
+      <input id="scrub" type="range" min="0" max="1000" value="0" step="1">
+      <span id="tEnd" class="mono">0:00</span>
+    </div>
+    <div id="creditsRow" class="credits"></div>
+    <div id="runsWrap" class="runs">
+      <div class="runsHead"><b id="runsTitle">Runs</b><button id="runsRefresh" type="button">Refresh</button></div>
+      <p id="runsMsg" class="mute" role="status" aria-live="polite"></p>
+      <ul id="runsList" class="runsList" aria-labelledby="runsTitle"></ul>
+    </div>
+    <div id="memWrap" class="mem" hidden><div class="memHead"><b>Memory layers</b><span id="memNote" class="mute"></span></div><div id="memGrid" class="memGrid"></div></div>
+  </section>
+
+  <aside id="agents" aria-label="Agents"></aside>
+
+  <section id="feedWrap">
+    <div class="feedHead">
+      <b>Events</b>
+      <select id="feedSel" title="Filter events">
+        <option value="all">All</option>
+        <option value="key">Important only</option>
+      </select>
+      <span id="feedAgent" class="mute"></span>
+    </div>
+    <ul id="feed"></ul>
+  </section>
+</main>
+
+<script src="../core/flow.js"></script>
+<script src="../core/reducer.js"></script>
+<script src="../core/sim.js"></script>
+<script src="runs-panel.js"></script>
+<script src="../adapters/copilot-jsonl.js"></script>
+<script src="../flows/flows.generated.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
