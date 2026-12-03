@@ -1,0 +1,94 @@
+{
+  "id": "team-task",
+  "title": "Team task (plan → tests → implement → 3 gates → PR)",
+  "meta": {
+    "preCodeGate": "T-plan",
+    "loopCap": 3,
+    "rootAgent": "team-orchestrator",
+    "otherAgent": "other-chat",
+    "credits": "AI credits",
+    "crossModel": [
+      ["backend-expert", "code-reviewer"], ["backend-expert", "tester-expert"],
+      ["frontend-expert", "code-reviewer"], ["frontend-expert", "tester-expert"],
+      ["devops-expert", "code-reviewer"], ["devops-expert", "security-expert"],
+      ["db-expert", "code-reviewer"], ["data-engineer", "code-reviewer"],
+      ["sre-expert", "code-reviewer"], ["ml-ai-engineer", "code-reviewer"]
+    ],
+    "chips": [
+      { "text": "only Ariel merges", "tone": "ok" },
+      { "text": "tests first", "tone": "ok", "title": "tester-expert writes failing tests before implementation" },
+      { "text": "3 gates: Tester → Code Reviewer → Architect", "tone": "ok" },
+      { "text": "review loop cap: 3", "title": "After 3 rework rounds: escalate to Architect, then Ariel" },
+      { "text": "cross-model: author ≠ reviewer", "tone": "ok", "title": "Implementers are Claude; tester, code reviewer and security are GPT" },
+      { "text": "context: handoff at 50%", "title": "ctx-check prints HANDOFF NOW; save to handoffs/, restart fresh" },
+      { "text": "Architect veto is binding", "title": "Only Ariel overrides" }
+    ],
+    "memory": {
+      "layers": [
+        { "id": "plans", "label": "Plans + handoffs", "type": "working", "owner": "implementing agent", "files": "plan.md, handoff notes", "paths": ["plan\\.md", "handoff"] },
+        { "id": "team-memory", "label": "Team memory", "type": "semantic", "owner": "team", "files": "memory/*.md", "paths": ["(^|/)memory/"] },
+        { "id": "decisions", "label": "Decisions (ADRs)", "type": "semantic", "owner": "Architect", "files": "docs/adr, ADR-*", "paths": ["(^|/)(docs/)?adrs?/", "ADR-\\d"] },
+        { "id": "procedures", "label": "Agents, skills, instructions", "type": "procedural", "owner": "weekly upgrade review", "files": "*.agent.md, SKILL.md, *.instructions.md", "paths": ["\\.agent\\.md", "SKILL\\.md", "\\.instructions\\.md", "copilot-instructions\\.md"] },
+        { "id": "reports", "label": "Reports + retros", "type": "episodic", "owner": "PM", "files": "weekly-reports/, retros, post-mortems", "paths": ["weekly-reports/", "retro", "post-mortem"] }
+      ]
+    }
+  },
+  "layout": { "perRow": 6, "colW": 180 },
+  "agents": [
+    { "id": "ariel", "label": "Ariel", "family": "human", "kind": "human" },
+    { "id": "team-orchestrator", "label": "Main chat (orchestrator)", "family": "claude", "model": "Claude Sonnet 5", "window": 200000, "kind": "main" },
+    { "id": "other-chat", "label": "Other chat (not orchestrator)", "family": "claude", "window": 200000, "kind": "main" },
+    { "id": "project-manager", "label": "PM", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "project-architect", "label": "Architect", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "backend-expert", "label": "Backend", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "frontend-expert", "label": "Frontend", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "devops-expert", "label": "DevOps", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "db-expert", "label": "DB Expert", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "data-engineer", "label": "Data Engineer", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "sre-expert", "label": "SRE", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "ml-ai-engineer", "label": "ML/AI", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "tech-writer", "label": "Tech Writer", "family": "claude", "model": "Claude Opus 5.5", "window": 200000, "kind": "worker" },
+    { "id": "tester-expert", "label": "Tester", "family": "gpt", "model": "GPT-5.6 Sol", "window": 200000, "kind": "worker" },
+    { "id": "code-reviewer", "label": "Code Reviewer", "family": "gpt", "model": "GPT-5.6 Sol", "window": 200000, "kind": "worker" },
+    { "id": "security-expert", "label": "Security", "family": "gpt", "model": "GPT-5.6 Sol", "window": 200000, "kind": "worker" }
+  ],
+  "nodes": [
+    { "id": "t-intake", "label": "0 Intake", "sub": "acceptance criteria", "agent": "project-manager" },
+    { "id": "t-plan", "label": "1 Plan", "sub": "planning skill", "agent": "backend-expert", "agents": ["frontend-expert", "devops-expert", "db-expert", "data-engineer", "sre-expert", "ml-ai-engineer", "tech-writer"] },
+    { "id": "t-aplan", "label": "1.5 Architect plan review", "sub": "approve or rework", "agent": "project-architect" },
+    { "id": "t-gplan", "type": "gate", "gate": "T-plan", "label": "Plan OK", "sub": "Ariel" },
+    { "id": "t-tests", "label": "2 Tests first", "agent": "tester-expert" },
+    { "id": "t-impl", "label": "3 Implement", "sub": "implementing role", "agent": "backend-expert", "agents": ["frontend-expert", "devops-expert", "db-expert", "data-engineer", "sre-expert", "ml-ai-engineer", "tech-writer"] },
+    { "id": "t-check", "label": "4 Self-check", "sub": "finish-task skill", "agent": "backend-expert", "agents": ["frontend-expert", "devops-expert", "db-expert", "data-engineer", "sre-expert", "ml-ai-engineer", "tech-writer"] },
+    { "id": "t-trev", "label": "5.1 Tester review", "agent": "tester-expert" },
+    { "id": "t-crev", "label": "5.2 Code review", "agent": "code-reviewer", "agents": ["security-expert"] },
+    { "id": "t-arev", "label": "5.3 Architect review", "agent": "project-architect" },
+    { "id": "t-accept", "label": "5.4 PM acceptance", "sub": "criteria met?", "agent": "project-manager" },
+    { "id": "t-pr", "label": "6 Draft PR", "sub": "needs Ariel OK to push", "agent": "backend-expert", "agents": ["frontend-expert", "devops-expert", "db-expert", "data-engineer", "sre-expert", "ml-ai-engineer", "tech-writer"] },
+    { "id": "t-gmerge", "type": "gate", "gate": "T-merge", "label": "Merge", "sub": "Ariel only" }
+  ],
+  "edges": [
+    { "from": "t-intake", "to": "t-plan" },
+    { "from": "t-plan", "to": "t-aplan" },
+    { "from": "t-aplan", "to": "t-gplan" },
+    { "from": "t-aplan", "to": "t-plan", "loop": true, "label": "rework" },
+    { "from": "t-gplan", "to": "t-tests" },
+    { "from": "t-gplan", "to": "t-plan", "loop": true, "label": "rework" },
+    { "from": "t-tests", "to": "t-impl" },
+    { "from": "t-impl", "to": "t-check" },
+    { "from": "t-check", "to": "t-trev" },
+    { "from": "t-trev", "to": "t-crev" },
+    { "from": "t-trev", "to": "t-impl", "loop": true, "label": "changes" },
+    { "from": "t-crev", "to": "t-arev" },
+    { "from": "t-crev", "to": "t-impl", "loop": true, "label": "max 3" },
+    { "from": "t-arev", "to": "t-accept" },
+    { "from": "t-accept", "to": "t-pr" },
+    { "from": "t-accept", "to": "t-impl", "loop": true, "label": "criteria unmet" },
+    { "from": "t-arev", "to": "t-impl", "loop": true, "label": "veto / changes" },
+    { "from": "t-pr", "to": "t-gmerge" }
+  ],
+  "groups": [
+    { "id": "review", "label": "3-gate review + PM acceptance", "nodes": ["t-trev", "t-crev", "t-arev", "t-accept"] }
+  ],
+  "thresholds": { "ctxWarn": 0.4, "ctxDanger": 0.5 }
+}

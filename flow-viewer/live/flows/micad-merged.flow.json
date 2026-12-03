@@ -1,0 +1,562 @@
+{
+ "id": "micad-merged",
+ "title": "MICAD merged: his gates and tiers, your plan and context",
+ "meta": {
+  "preCodeGate": "G2",
+  "credits": "AI credits",
+  "validator": "warn-only",
+  "crossModel": [
+   [
+    "developer",
+    "tester"
+   ],
+   [
+    "developer",
+    "backend-architect"
+   ],
+   [
+    "developer",
+    "advisor"
+   ]
+  ],
+  "chips": [
+   {
+    "text": "gates + tiers: his",
+    "tone": "ok",
+    "title": "Scope, Design, Plan gates and economy/default/deep tiers come from the team lead's flow"
+   },
+   {
+    "text": "cross-model: author ≠ reviewer",
+    "tone": "ok",
+    "title": "Developer is Claude; test author, architect and advisor are another family"
+   },
+   {
+    "text": "pm split: pm-grill is its own session",
+    "tone": "ok",
+    "title": "The long interview gets its own window and ends by writing files; pm starts fresh afterwards"
+   },
+   {
+    "text": "two tester files: red and verify",
+    "tone": "ok"
+   },
+   {
+    "text": "validator: warn-only",
+    "tone": "ok",
+    "title": "No blocking guard. A validator warns and logs; nothing is denied."
+   },
+   {
+    "text": "plan: sealed plan.md + execute.md",
+    "title": "Hash check at stage boundaries; warns if the sealed plan changed"
+   },
+   {
+    "text": "context: fresh windows, ≤50%",
+    "title": "Fresh window per stage; resets at checkpoints"
+   },
+   {
+    "text": "team-lead drafts the PR",
+    "title": "Each Azure write is approved in the CLI prompt; the validator also warns"
+   },
+   {
+    "text": "runtime: VS Code + Copilot CLI",
+    "title": "Both are needed"
+   },
+   {
+    "text": "knowledge: his registry + graph, your citation checks",
+    "tone": "ok",
+    "title": "Flow registry and message graph for lookup; facts verified against the accepted commit before use"
+   },
+   {
+    "text": "execution: worktree per task, fresh instances",
+    "tone": "ok",
+    "title": "Tests first, one worktree per concurrent writer, serial integration; each stage is a fresh call to a stable role file"
+   }
+  ],
+  "memory": {
+   "layers": [
+    {
+     "id": "requirements",
+     "label": "Feature requirements",
+     "type": "semantic",
+     "owner": "pm-grill / pm",
+     "files": "plan.md Pass 1, decision queue, terms",
+     "paths": [
+      "plan\\.md",
+      "decision",
+      "GLOSSARY",
+      "stories\\.md"
+     ]
+    },
+    {
+     "id": "design",
+     "label": "Feature design",
+     "type": "semantic",
+     "owner": "design",
+     "files": "design.md, entity-model.md, ADRs",
+     "paths": [
+      "design\\.md",
+      "entity-model",
+      "docs/adr"
+     ]
+    },
+    {
+     "id": "run",
+     "label": "Run ledger",
+     "type": "working",
+     "owner": "team-lead (state helper)",
+     "files": "execute.md, approvals/",
+     "paths": [
+      "execute\\.md",
+      "approvals/"
+     ]
+    },
+    {
+     "id": "task",
+     "label": "Task records",
+     "type": "episodic",
+     "owner": "stage writer",
+     "files": "agents/T<n>.md",
+     "paths": [
+      "agents/T\\d+"
+     ]
+    },
+    {
+     "id": "repo-facts",
+     "label": "Repo facts + contracts",
+     "type": "semantic",
+     "owner": "instruction-maintainer",
+     "files": "service instructions, contracts",
+     "paths": [
+      "\\.instructions\\.md",
+      "service-contracts"
+     ]
+    },
+    {
+     "id": "topology",
+     "label": "Cross-service flows",
+     "type": "semantic",
+     "owner": "flow-tracker",
+     "files": "docs/flows/**, graph",
+     "paths": [
+      "docs/flows"
+     ]
+    },
+    {
+     "id": "lessons",
+     "label": "Lessons",
+     "type": "episodic",
+     "owner": "team-lead drafts, pm records",
+     "files": "post-mortem.md, improvements.md",
+     "paths": [
+      "post-mortem",
+      "improvements\\.md"
+     ]
+    },
+    {
+     "id": "procedures",
+     "label": "Procedures",
+     "type": "procedural",
+     "owner": "human only",
+     "files": "agents, skills, instructions",
+     "paths": [
+      "\\.agent\\.md",
+      "SKILL\\.md"
+     ],
+     "humanOnly": true
+    }
+   ]
+  },
+  "workflowStages": {
+   "1": "preflight",
+   "2": "scope",
+   "3": "design",
+   "4": "plan",
+   "5": "tw",
+   "6": "dev",
+   "7": {
+    "test-verifier": "ver",
+    "backend-architect": "rev"
+   },
+   "8": {
+    "team-lead": "merge",
+    "backend-architect": "scheck"
+   },
+   "9": {
+    "pm": "close",
+    "instruction-maintainer": "consolidate"
+   }
+  },
+  "resultNodes": {
+   "red": "tw",
+   "implement": "dev",
+   "verify": "ver",
+   "review": "rev",
+   "story": "scheck"
+  }
+ },
+ "layout": {
+  "perRow": 6,
+  "colW": 190
+ },
+ "agents": [
+  {
+   "id": "human",
+   "label": "Developer",
+   "family": "human",
+   "kind": "human"
+  },
+  {
+   "id": "pm-grill",
+   "label": "pm-grill",
+   "family": "claude",
+   "model": "tier default: Claude Sonnet 5.5 (own session, asks the questions)",
+   "window": 200000,
+   "kind": "main"
+  },
+  {
+   "id": "pm",
+   "label": "pm",
+   "family": "claude",
+   "model": "tier default: Claude Sonnet 5.5 (sequencing, gates, closeout)",
+   "window": 200000,
+   "kind": "main"
+  },
+  {
+   "id": "design",
+   "label": "design",
+   "family": "claude",
+   "model": "tier default: Claude Sonnet 5.5",
+   "window": 200000,
+   "kind": "sub"
+  },
+  {
+   "id": "team-lead",
+   "label": "team-lead",
+   "family": "claude",
+   "model": "Claude Sonnet 5.5, low effort",
+   "window": 200000,
+   "kind": "sub"
+  },
+  {
+   "id": "tester",
+   "label": "tester · red",
+   "family": "gpt",
+   "model": "GPT-6.1 Sol (tests-first author)",
+   "window": 200000,
+   "kind": "worker"
+  },
+  {
+   "id": "developer",
+   "label": "developer",
+   "family": "claude",
+   "model": "economy Haiku / default Sonnet / deep Opus (by tier)",
+   "window": 200000,
+   "kind": "worker"
+  },
+  {
+   "id": "test-verifier",
+   "label": "tester · verify",
+   "family": "claude",
+   "model": "Claude Haiku 5.5 (runs fixed commands)",
+   "window": 200000,
+   "kind": "worker"
+  },
+  {
+   "id": "backend-architect",
+   "label": "backend-architect",
+   "family": "gpt",
+   "model": "GPT-6.1 Sol (read-only reviewer)",
+   "window": 200000,
+   "kind": "worker"
+  },
+  {
+   "id": "flow-tracker",
+   "label": "flow-tracker",
+   "family": "claude",
+   "model": "Haiku / Sonnet",
+   "window": 200000,
+   "kind": "worker"
+  },
+  {
+   "id": "instruction-maintainer",
+   "label": "instruction-maintainer",
+   "family": "claude",
+   "model": "Haiku / Sonnet",
+   "window": 200000,
+   "kind": "worker"
+  },
+  {
+   "id": "advisor",
+   "label": "advisor",
+   "family": "gpt",
+   "model": "other family than developer, human-approved",
+   "window": 200000,
+   "kind": "worker"
+  }
+ ],
+ "nodes": [
+  {
+   "id": "preflight",
+   "label": "0 Preflight",
+   "agent": "pm",
+   "sub": "launcher · tools · repos"
+  },
+  {
+   "id": "scope",
+   "label": "1 Grill + scope",
+   "agent": "pm-grill",
+   "sub": "pm-grill, own window"
+  },
+  {
+   "id": "G1",
+   "type": "gate",
+   "gate": "G1",
+   "label": "G1",
+   "sub": "scope"
+  },
+  {
+   "id": "design",
+   "label": "2 Design",
+   "agent": "design"
+  },
+  {
+   "id": "G1d",
+   "type": "gate",
+   "gate": "G1d",
+   "label": "G1d",
+   "sub": "design"
+  },
+  {
+   "id": "plan",
+   "label": "3 Sequencing",
+   "agent": "pm",
+   "sub": "fresh pm"
+  },
+  {
+   "id": "G2",
+   "type": "gate",
+   "gate": "G2",
+   "label": "G2",
+   "sub": "plan + seal"
+  },
+  {
+   "id": "setup",
+   "label": "4 Setup + ledger",
+   "agent": "team-lead",
+   "sub": "worktrees · execute.md"
+  },
+  {
+   "id": "tw",
+   "label": "5 Tests first",
+   "agent": "tester",
+   "perTask": true
+  },
+  {
+   "id": "dev",
+   "label": "6 Implement",
+   "agent": "developer",
+   "perTask": true
+  },
+  {
+   "id": "ver",
+   "label": "7 Verify",
+   "agent": "test-verifier",
+   "perTask": true
+  },
+  {
+   "id": "rev",
+   "label": "8 Review",
+   "agent": "backend-architect",
+   "perTask": true
+  },
+  {
+   "id": "merge",
+   "label": "Integrate",
+   "agent": "team-lead"
+  },
+  {
+   "id": "scheck",
+   "label": "Story check",
+   "agent": "backend-architect"
+  },
+  {
+   "id": "pr",
+   "label": "8 Draft PR",
+   "agent": "team-lead",
+   "sub": "team-lead · each write approved"
+  },
+  {
+   "id": "G3",
+   "type": "gate",
+   "gate": "G3",
+   "label": "G3",
+   "sub": "PR / merge"
+  },
+  {
+   "id": "live",
+   "type": "human",
+   "label": "Live test",
+   "agent": "human"
+  },
+  {
+   "id": "close",
+   "label": "Closeout",
+   "agent": "pm"
+  },
+  {
+   "id": "flowmap",
+   "label": "Flow lookup",
+   "agent": "flow-tracker",
+   "near": "scope",
+   "optional": true
+  },
+  {
+   "id": "consolidate",
+   "label": "Consolidate facts",
+   "agent": "instruction-maintainer",
+   "near": "close",
+   "optional": true
+  },
+  {
+   "id": "advisor",
+   "label": "Advisor",
+   "agent": "advisor",
+   "near": "dev"
+  }
+ ],
+ "edges": [
+  {
+   "from": "preflight",
+   "to": "scope"
+  },
+  {
+   "from": "scope",
+   "to": "G1"
+  },
+  {
+   "from": "G1",
+   "to": "design"
+  },
+  {
+   "from": "G1",
+   "to": "scope",
+   "loop": true,
+   "label": "rework"
+  },
+  {
+   "from": "design",
+   "to": "G1d"
+  },
+  {
+   "from": "G1d",
+   "to": "plan"
+  },
+  {
+   "from": "G1d",
+   "to": "design",
+   "loop": true,
+   "label": "rework"
+  },
+  {
+   "from": "plan",
+   "to": "G2"
+  },
+  {
+   "from": "G2",
+   "to": "setup"
+  },
+  {
+   "from": "setup",
+   "to": "tw"
+  },
+  {
+   "from": "tw",
+   "to": "dev"
+  },
+  {
+   "from": "dev",
+   "to": "ver"
+  },
+  {
+   "from": "ver",
+   "to": "rev"
+  },
+  {
+   "from": "ver",
+   "to": "dev",
+   "loop": true,
+   "label": "checks fail"
+  },
+  {
+   "from": "rev",
+   "to": "dev",
+   "loop": true,
+   "label": "max 3 passes"
+  },
+  {
+   "from": "rev",
+   "to": "merge"
+  },
+  {
+   "from": "merge",
+   "to": "scheck"
+  },
+  {
+   "from": "scheck",
+   "to": "pr"
+  },
+  {
+   "from": "pr",
+   "to": "G3"
+  },
+  {
+   "from": "G3",
+   "to": "live"
+  },
+  {
+   "from": "live",
+   "to": "close"
+  },
+  {
+   "from": "close",
+   "to": "plan",
+   "loop": true,
+   "label": "fail: plan-v2"
+  },
+  {
+   "from": "scope",
+   "to": "flowmap",
+   "loop": true,
+   "label": "if no flow match",
+   "optional": true
+  },
+  {
+   "from": "close",
+   "to": "consolidate",
+   "loop": true,
+   "optional": true
+  },
+  {
+   "from": "dev",
+   "to": "advisor",
+   "loop": true,
+   "label": "stuck, once",
+   "optional": true
+  }
+ ],
+ "groups": [
+  {
+   "id": "task",
+   "label": "Per task (worktree per task, at most 2 in parallel)",
+   "nodes": [
+    "tw",
+    "dev",
+    "ver",
+    "rev"
+   ]
+  }
+ ],
+ "thresholds": {
+  "ctxWarn": 0.5,
+  "ctxDanger": 0.8
+ }
+}

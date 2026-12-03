@@ -1,0 +1,52 @@
+{"v":1,"ts":"2026-11-19T10:50:49.471Z","source":"workflow-state","type":"stage","status":"start","stage":1,"name":"readiness","role":"pm-grill","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:49.552Z","source":"workflow-state","type":"stage","status":"end","stage":1,"name":"readiness","role":"pm-grill","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:49.639Z","source":"workflow-state","type":"stage","status":"start","stage":2,"name":"scope (G1)","role":"pm-grill","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:49.741Z","source":"workflow-state","type":"question","status":"open","id":"Q1","group":"g1","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:49.830Z","source":"workflow-state","type":"question","status":"open","id":"Q2","group":"g1","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:49.914Z","source":"workflow-state","type":"question","status":"open","id":"Q3","group":"g1","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.002Z","source":"workflow-state","type":"question","status":"open","id":"Q4","group":"g1","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.088Z","source":"workflow-state","type":"question","status":"open","id":"Q5","group":"g2","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.175Z","source":"workflow-state","type":"question","status":"open","id":"Q6","group":"g2","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.258Z","source":"workflow-state","type":"question","status":"open","id":"Q7","group":"g2","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.345Z","source":"workflow-state","type":"question","status":"open","id":"Q8","group":"g2","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.437Z","source":"workflow-state","type":"question","status":"open","id":"Q9","group":"g3","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.524Z","source":"workflow-state","type":"question","status":"open","id":"Q10","group":"g3","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.613Z","source":"workflow-state","type":"question","status":"open","id":"Q11","group":"g3","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.698Z","source":"workflow-state","type":"question","status":"open","id":"Q12","group":"g3","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.783Z","source":"workflow-state","type":"question","status":"answered","id":"Q1","decision":"D1","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.783Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D1"}
+{"v":1,"ts":"2026-11-19T10:50:50.877Z","source":"workflow-state","type":"question","status":"answered","id":"Q2","decision":"D2","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.877Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D2"}
+{"v":1,"ts":"2026-11-19T10:50:50.970Z","source":"workflow-state","type":"question","status":"answered","id":"Q3","decision":"D3","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:50.970Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D3"}
+{"v":1,"ts":"2026-11-19T10:50:51.055Z","source":"workflow-state","type":"question","status":"answered","id":"Q4","decision":"D4","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.055Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D4"}
+{"v":1,"ts":"2026-11-19T10:50:51.152Z","source":"workflow-state","type":"question","status":"answered","id":"Q5","decision":"D5","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.152Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D5"}
+{"v":1,"ts":"2026-11-19T10:50:51.239Z","source":"workflow-state","type":"question","status":"answered","id":"Q6","decision":"D6","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.239Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D6"}
+{"v":1,"ts":"2026-11-19T10:50:51.327Z","source":"workflow-state","type":"question","status":"answered","id":"Q7","decision":"D7","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.327Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D7"}
+{"v":1,"ts":"2026-11-19T10:50:51.423Z","source":"workflow-state","type":"question","status":"answered","id":"Q8","decision":"D8","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.424Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D8"}
+{"v":1,"ts":"2026-11-19T10:50:51.515Z","source":"workflow-state","type":"question","status":"answered","id":"Q9","decision":"D9","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.515Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D9"}
+{"v":1,"ts":"2026-11-19T10:50:51.602Z","source":"workflow-state","type":"question","status":"answered","id":"Q10","decision":"D10","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.603Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D10"}
+{"v":1,"ts":"2026-11-19T10:50:51.687Z","source":"workflow-state","type":"question","status":"answered","id":"Q11","decision":"D11","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.687Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D11"}
+{"v":1,"ts":"2026-11-19T10:50:51.775Z","source":"workflow-state","type":"question","status":"answered","id":"Q12","decision":"D12","actor":"pm-grill"}
+{"v":1,"ts":"2026-11-19T10:50:51.775Z","source":"workflow-state","type":"memory","status":"saved","kind":"decision","actor":"pm-grill","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/decisions.md#D12"}
+{"v":1,"ts":"2026-11-19T10:50:51.862Z","source":"workflow-state","type":"reset","status":"done","role":"pm-grill","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:51.948Z","source":"workflow-state","type":"gate","gate":"G1","status":"presented","actor":"pm-grill","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.080Z","source":"workflow-state","type":"gate","gate":"G1","status":"approved","actor":"pm-grill","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.206Z","source":"workflow-state","type":"stage","status":"end","stage":2,"name":"scope (G1)","role":"pm-grill","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.296Z","source":"workflow-state","type":"stage","status":"start","stage":3,"name":"design (G1d)","role":"design","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.382Z","source":"workflow-state","type":"stage","status":"end","stage":3,"name":"design (G1d)","role":"design","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.477Z","source":"workflow-state","type":"reset","status":"done","role":"pm","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.561Z","source":"workflow-state","type":"gate","gate":"G1d","status":"presented","actor":"pm","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.645Z","source":"workflow-state","type":"gate","gate":"G1d","status":"approved","actor":"pm","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.728Z","source":"workflow-state","type":"stage","status":"start","stage":4,"name":"sequencing (G2)","role":"pm","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.816Z","source":"workflow-state","type":"gate","gate":"G2","status":"presented","actor":"pm","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:52.907Z","source":"workflow-state","type":"gate","gate":"G2","status":"sealed","detail":"plan.md sha256 1d65b44d59c7","actor":"pm"}
+{"v":1,"ts":"2026-11-19T10:50:53.005Z","source":"workflow-state","type":"stage","status":"end","stage":4,"name":"sequencing (G2)","role":"pm","task":null,"node":null,"detail":null}

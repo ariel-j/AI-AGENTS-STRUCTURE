@@ -1,0 +1,34 @@
+# Runs the flow-viewer core suite and the ctx-check suite on PRs that touch them.
+# Uses only Node's built-in test runner — no npm install, so no dependency cache needed.
+name: flow-viewer tests
+
+on:
+  pull_request:
+    # Path filter keeps CI minutes down: only run when the code under test (or this file) changes.
+    paths:
+      - 'flow-viewer/live/**'
+      - 'scripts/ctx-check*'
+      - '.github/workflows/flow-viewer-tests.yml'
+
+# Least privilege: the job only needs to read the repo.
+permissions:
+  contents: read
+
+# Cancel superseded runs on the same PR to save minutes.
+concurrency:
+  group: flow-viewer-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10  # Fail fast if a test hangs instead of burning the 6h default.
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'  # LTS with stable `node --test`.
+      - name: flow-viewer core tests
+        run: cd flow-viewer/live && node --test test/core.test.js
+      - name: ctx-check tests
+        run: node --test scripts/ctx-check.test.mjs

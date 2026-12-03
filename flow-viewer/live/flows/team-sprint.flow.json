@@ -1,0 +1,552 @@
+{
+  "id": "team-sprint",
+  "title": "Team sprint (intake \u2192 vote \u2192 sprint \u2192 3 gates \u2192 merge \u2192 retro)",
+  "meta": {
+    "preCodeGate": "S-plan",
+    "loopCap": 3,
+    "rootAgent": "team-orchestrator",
+    "otherAgent": "other-chat",
+    "credits": "AI credits",
+    "crossModel": [
+      [
+        "backend-expert",
+        "code-reviewer"
+      ],
+      [
+        "backend-expert",
+        "tester-expert"
+      ],
+      [
+        "frontend-expert",
+        "code-reviewer"
+      ],
+      [
+        "frontend-expert",
+        "tester-expert"
+      ],
+      [
+        "devops-expert",
+        "code-reviewer"
+      ],
+      [
+        "devops-expert",
+        "security-expert"
+      ],
+      [
+        "db-expert",
+        "code-reviewer"
+      ],
+      [
+        "data-engineer",
+        "code-reviewer"
+      ],
+      [
+        "sre-expert",
+        "code-reviewer"
+      ],
+      [
+        "ml-ai-engineer",
+        "code-reviewer"
+      ]
+    ],
+    "chips": [
+      {
+        "text": "only Ariel merges",
+        "tone": "ok"
+      },
+      {
+        "text": "vote: 5 effective votes (Architect = 3)",
+        "tone": "ok",
+        "title": "Below 5: Ariel decides"
+      },
+      {
+        "text": "HIGH concerns fixed before sprint starts",
+        "title": "Phase 2.5 expert consult"
+      },
+      {
+        "text": "tests first",
+        "tone": "ok",
+        "title": "tester-expert writes failing tests before implementation"
+      },
+      {
+        "text": "3 gates: Tester \u2192 Code Reviewer \u2192 Architect",
+        "tone": "ok"
+      },
+      {
+        "text": "review loop cap: 3",
+        "title": "After 3 rework rounds: escalate to Architect, then Ariel"
+      },
+      {
+        "text": "cross-model: author \u2260 reviewer",
+        "tone": "ok",
+        "title": "Implementers are Claude; tester, code reviewer and security are GPT"
+      },
+      {
+        "text": "context: handoff at 50%",
+        "title": "ctx-check prints HANDOFF NOW; save to handoffs/, restart fresh"
+      },
+      {
+        "text": "regression = current-sprint Critical",
+        "tone": "bad"
+      }
+    ],
+    "memory": {
+      "layers": [
+        {
+          "id": "plans",
+          "label": "Plans + handoffs",
+          "type": "working",
+          "owner": "implementing agent",
+          "files": "plan.md, handoff notes",
+          "paths": [
+            "plan\\.md",
+            "handoff"
+          ]
+        },
+        {
+          "id": "team-memory",
+          "label": "Team memory",
+          "type": "semantic",
+          "owner": "team",
+          "files": "memory/*.md",
+          "paths": [
+            "(^|/)memory/"
+          ]
+        },
+        {
+          "id": "decisions",
+          "label": "Decisions (ADRs)",
+          "type": "semantic",
+          "owner": "Architect",
+          "files": "docs/adr, ADR-*",
+          "paths": [
+            "(^|/)(docs/)?adrs?/",
+            "ADR-\\d"
+          ]
+        },
+        {
+          "id": "procedures",
+          "label": "Agents, skills, instructions",
+          "type": "procedural",
+          "owner": "weekly upgrade review",
+          "files": "*.agent.md, SKILL.md, *.instructions.md",
+          "paths": [
+            "\\.agent\\.md",
+            "SKILL\\.md",
+            "\\.instructions\\.md",
+            "copilot-instructions\\.md"
+          ]
+        },
+        {
+          "id": "reports",
+          "label": "Reports + retros",
+          "type": "episodic",
+          "owner": "PM",
+          "files": "weekly-reports/, retros, post-mortems",
+          "paths": [
+            "weekly-reports/",
+            "retro",
+            "post-mortem"
+          ]
+        }
+      ]
+    }
+  },
+  "layout": {
+    "perRow": 7,
+    "colW": 190
+  },
+  "agents": [
+    {
+      "id": "ariel",
+      "label": "Ariel",
+      "family": "human",
+      "kind": "human"
+    },
+    {
+      "id": "team-orchestrator",
+      "label": "Main chat (orchestrator)",
+      "family": "claude",
+      "model": "Claude Sonnet 5",
+      "window": 200000,
+      "kind": "main"
+    },
+    {
+      "id": "other-chat",
+      "label": "Other chat (not orchestrator)",
+      "family": "claude",
+      "window": 200000,
+      "kind": "main"
+    },
+    {
+      "id": "project-manager",
+      "label": "PM",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "project-architect",
+      "label": "Architect",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "backend-expert",
+      "label": "Backend",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "frontend-expert",
+      "label": "Frontend",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "devops-expert",
+      "label": "DevOps",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "db-expert",
+      "label": "DB Expert",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "data-engineer",
+      "label": "Data Engineer",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "sre-expert",
+      "label": "SRE",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "ml-ai-engineer",
+      "label": "ML/AI",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "tech-writer",
+      "label": "Tech Writer",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "tester-expert",
+      "label": "Tester",
+      "family": "gpt",
+      "model": "GPT-5.6 Sol",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "code-reviewer",
+      "label": "Code Reviewer",
+      "family": "gpt",
+      "model": "GPT-5.6 Sol",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "security-expert",
+      "label": "Security",
+      "family": "gpt",
+      "model": "GPT-5.6 Sol",
+      "window": 200000,
+      "kind": "worker"
+    },
+    {
+      "id": "pentester",
+      "label": "Pentester",
+      "family": "claude",
+      "model": "Claude Opus 5.5",
+      "window": 200000,
+      "kind": "worker"
+    }
+  ],
+  "nodes": [
+    {
+      "id": "s-intake",
+      "label": "0 Intake",
+      "agent": "project-manager"
+    },
+    {
+      "id": "s-plan",
+      "label": "1 Plan + architecture",
+      "agent": "project-architect",
+      "agents": [
+        "project-manager"
+      ]
+    },
+    {
+      "id": "s-gvote",
+      "type": "gate",
+      "gate": "S-vote",
+      "label": "Vote",
+      "sub": "5 votes / Ariel"
+    },
+    {
+      "id": "s-breakdown",
+      "label": "2 Task breakdown",
+      "agent": "project-architect",
+      "agents": [
+        "project-manager"
+      ]
+    },
+    {
+      "id": "s-consult",
+      "label": "2.5 Expert consult",
+      "sub": "domain experts",
+      "agent": "security-expert",
+      "agents": [
+        "devops-expert",
+        "db-expert",
+        "sre-expert",
+        "pentester"
+      ]
+    },
+    {
+      "id": "s-sprint",
+      "label": "3 Sprint plan",
+      "agent": "project-manager"
+    },
+    {
+      "id": "s-gplan",
+      "type": "gate",
+      "gate": "S-plan",
+      "label": "Sprint OK",
+      "sub": "Ariel"
+    },
+    {
+      "id": "s-tests",
+      "label": "4a Tests first",
+      "agent": "tester-expert"
+    },
+    {
+      "id": "s-impl",
+      "label": "4b Implement",
+      "sub": "implementing role",
+      "agent": "backend-expert",
+      "agents": [
+        "frontend-expert",
+        "devops-expert",
+        "db-expert",
+        "data-engineer",
+        "sre-expert",
+        "ml-ai-engineer",
+        "tech-writer"
+      ]
+    },
+    {
+      "id": "s-trev",
+      "label": "5.1 Tester review",
+      "agent": "tester-expert"
+    },
+    {
+      "id": "s-crev",
+      "label": "5.2 Code review",
+      "agent": "code-reviewer"
+    },
+    {
+      "id": "s-arev",
+      "label": "5.3 Architect review",
+      "agent": "project-architect"
+    },
+    {
+      "id": "s-accept",
+      "label": "5.4 PM acceptance",
+      "sub": "criteria met?",
+      "agent": "project-manager"
+    },
+    {
+      "id": "s-pr",
+      "label": "6 Draft PR",
+      "agent": "backend-expert",
+      "agents": [
+        "frontend-expert",
+        "devops-expert",
+        "db-expert",
+        "data-engineer",
+        "sre-expert",
+        "ml-ai-engineer",
+        "tech-writer"
+      ]
+    },
+    {
+      "id": "s-gmerge",
+      "type": "gate",
+      "gate": "S-merge",
+      "label": "Merge",
+      "sub": "Ariel only"
+    },
+    {
+      "id": "s-regress",
+      "label": "7 Regression sweep",
+      "agent": "tester-expert"
+    },
+    {
+      "id": "s-retro",
+      "label": "8 Retro",
+      "agent": "project-manager"
+    }
+  ],
+  "edges": [
+    {
+      "from": "s-intake",
+      "to": "s-plan"
+    },
+    {
+      "from": "s-plan",
+      "to": "s-gvote"
+    },
+    {
+      "from": "s-gvote",
+      "to": "s-breakdown"
+    },
+    {
+      "from": "s-gvote",
+      "to": "s-plan",
+      "loop": true,
+      "label": "rework"
+    },
+    {
+      "from": "s-breakdown",
+      "to": "s-consult"
+    },
+    {
+      "from": "s-consult",
+      "to": "s-sprint"
+    },
+    {
+      "from": "s-sprint",
+      "to": "s-gplan"
+    },
+    {
+      "from": "s-gplan",
+      "to": "s-tests"
+    },
+    {
+      "from": "s-gplan",
+      "to": "s-sprint",
+      "loop": true,
+      "label": "HIGH concerns"
+    },
+    {
+      "from": "s-tests",
+      "to": "s-impl"
+    },
+    {
+      "from": "s-impl",
+      "to": "s-trev"
+    },
+    {
+      "from": "s-trev",
+      "to": "s-crev"
+    },
+    {
+      "from": "s-trev",
+      "to": "s-impl",
+      "loop": true,
+      "label": "changes"
+    },
+    {
+      "from": "s-crev",
+      "to": "s-arev"
+    },
+    {
+      "from": "s-crev",
+      "to": "s-impl",
+      "loop": true,
+      "label": "max 3"
+    },
+    {
+      "from": "s-arev",
+      "to": "s-accept"
+    },
+    {
+      "from": "s-accept",
+      "to": "s-pr"
+    },
+    {
+      "from": "s-accept",
+      "to": "s-impl",
+      "loop": true,
+      "label": "criteria unmet"
+    },
+    {
+      "from": "s-arev",
+      "to": "s-impl",
+      "loop": true,
+      "label": "veto / changes"
+    },
+    {
+      "from": "s-pr",
+      "to": "s-gmerge"
+    },
+    {
+      "from": "s-gmerge",
+      "to": "s-regress"
+    },
+    {
+      "from": "s-regress",
+      "to": "s-retro"
+    },
+    {
+      "from": "s-regress",
+      "to": "s-impl",
+      "loop": true,
+      "label": "Critical task"
+    },
+    {
+      "from": "s-retro",
+      "to": "s-intake",
+      "loop": true,
+      "label": "next sprint"
+    }
+  ],
+  "groups": [
+    {
+      "id": "task",
+      "label": "Per task (each on its own branch)",
+      "nodes": [
+        "s-tests",
+        "s-impl",
+        "s-trev",
+        "s-crev",
+        "s-arev",
+        "s-accept"
+      ]
+    }
+  ],
+  "thresholds": {
+    "ctxWarn": 0.4,
+    "ctxDanger": 0.5
+  }
+}

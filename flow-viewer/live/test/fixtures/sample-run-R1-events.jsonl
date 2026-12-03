@@ -1,0 +1,46 @@
+{"v":1,"ts":"2026-11-19T10:50:53.094Z","source":"workflow-state","type":"run","status":"start","run":"R1","rev":1,"detail":"3 tasks"}
+{"v":1,"ts":"2026-11-19T10:50:53.192Z","source":"workflow-state","run":"R1","rev":2,"type":"task","status":"ready","task":"T1","from":"pending","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:53.312Z","source":"workflow-state","run":"R1","rev":3,"type":"task","status":"ready","task":"T3","from":"pending","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:53.412Z","source":"workflow-state","run":"R1","rev":4,"type":"task","status":"in_progress","task":"T1","from":"ready","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:53.523Z","source":"workflow-state","run":"R1","rev":5,"type":"stage","status":"start","stage":5,"name":"tests first","role":"tester","task":"T1","node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:53.619Z","source":"workflow-state","run":"R1","rev":6,"type":"result","status":"fail","task":"T1","stage":"red","actor":"tester","detail":"runs/R1/agents/T1.md"}
+{"v":1,"ts":"2026-11-19T10:50:53.711Z","source":"workflow-state","run":"R1","rev":7,"type":"stage","status":"end","stage":5,"name":"tests first","role":"tester","task":"T1","node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:53.800Z","source":"workflow-state","run":"R1","rev":8,"type":"stage","status":"start","stage":6,"name":"implement","role":"developer","task":"T1","node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:53.894Z","type":"tool","status":"warn","source":"validator","phase":"pre","check":"outside-files","detail":"edit outside the Files of task T1","tool":"edit","path":"mem-service/mem-service/<module>/src/test/java/<path>/XTest.java","run":"docs/agent-workflow/2026/2026-11-19-90001-sample#R1","task":"T1","agent":"copilot-instructions-developer","session":"sample"}
+{"v":1,"ts":"2026-11-19T10:50:53.894Z","type":"tool","status":"warn","source":"validator","phase":"pre","check":"protected-test","detail":"developer edit in a test path","tool":"edit","path":"mem-service/mem-service/<module>/src/test/java/<path>/XTest.java","run":"docs/agent-workflow/2026/2026-11-19-90001-sample#R1","task":"T1","agent":"copilot-instructions-developer","session":"sample"}
+{"v":1,"ts":"2026-11-19T10:50:53.980Z","source":"workflow-state","run":"R1","rev":9,"type":"result","status":"blocked","task":"T1","stage":"implement","actor":"developer","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.071Z","source":"workflow-state","run":"R1","rev":10,"type":"task","status":"stuck","task":"T1","from":"in_progress","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.163Z","source":"workflow-state","run":"R1","rev":11,"type":"consult","status":"start","task":"T1","actor":"team-lead","detail":"other-family-model"}
+{"v":1,"ts":"2026-11-19T10:50:54.253Z","source":"workflow-state","run":"R1","rev":12,"type":"consult","status":"end","task":"T1","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.342Z","source":"workflow-state","run":"R1","rev":13,"type":"task","status":"in_progress","task":"T1","from":"stuck","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.434Z","source":"workflow-state","run":"R1","rev":14,"type":"result","status":"pass","task":"T1","stage":"implement","actor":"developer","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.526Z","source":"workflow-state","run":"R1","rev":15,"type":"stage","status":"end","stage":6,"name":"implement","role":"developer","task":"T1","node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.621Z","source":"workflow-state","run":"R1","rev":16,"type":"stage","status":"start","stage":7,"name":"verify and review","role":"test-verifier","task":"T1","node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.714Z","source":"workflow-state","run":"R1","rev":17,"type":"result","status":"pass","task":"T1","stage":"verify","actor":"test-verifier","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.808Z","source":"workflow-state","run":"R1","rev":18,"type":"task","status":"review","task":"T1","from":"in_progress","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:54.917Z","source":"workflow-state","run":"R1","rev":19,"type":"result","status":"pass","task":"T1","stage":"review","actor":"backend-architect","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.004Z","source":"workflow-state","run":"R1","rev":20,"type":"stage","status":"end","stage":7,"name":"verify and review","role":"backend-architect","task":"T1","node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.091Z","source":"workflow-state","run":"R1","rev":21,"type":"task","status":"done","task":"T1","from":"review","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.183Z","source":"workflow-state","run":"R1","rev":22,"type":"task","status":"in_progress","task":"T3","from":"ready","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.270Z","source":"workflow-state","run":"R1","rev":23,"type":"result","status":"pass","task":"T3","stage":"investigate","actor":"flow-tracker","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.361Z","source":"workflow-state","run":"R1","rev":24,"type":"task","status":"review","task":"T3","from":"in_progress","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.453Z","source":"workflow-state","run":"R1","rev":25,"type":"task","status":"done","task":"T3","from":"review","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.549Z","source":"workflow-state","run":"R1","rev":26,"type":"task","status":"ready","task":"T2","from":"pending","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.641Z","source":"workflow-state","run":"R1","rev":27,"type":"task","status":"in_progress","task":"T2","from":"ready","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.736Z","source":"workflow-state","run":"R1","rev":28,"type":"result","status":"pass","task":"T2","stage":"implement","actor":"developer","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.830Z","source":"workflow-state","run":"R1","rev":29,"type":"result","status":"pass","task":"T2","stage":"verify","actor":"test-verifier","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:55.919Z","source":"workflow-state","run":"R1","rev":30,"type":"task","status":"review","task":"T2","from":"in_progress","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.010Z","source":"workflow-state","run":"R1","rev":31,"type":"task","status":"done","task":"T2","from":"review","actor":"team-lead","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.100Z","source":"workflow-state","run":"R1","rev":32,"type":"stage","status":"start","stage":8,"name":"integrate, story check, draft PR (G3)","role":"team-lead","task":null,"node":"merge","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.192Z","source":"workflow-state","run":"R1","rev":33,"type":"stage","status":"end","stage":8,"name":"integrate, story check, draft PR (G3)","role":"team-lead","task":null,"node":"merge","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.280Z","source":"workflow-state","run":"R1","rev":34,"type":"stage","status":"start","stage":8,"name":"integrate, story check, draft PR (G3)","role":"backend-architect","task":null,"node":"scheck","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.448Z","source":"workflow-state","run":"R1","rev":35,"type":"stage","status":"start","stage":8,"name":"integrate, story check, draft PR (G3)","role":"team-lead","task":null,"node":"pr","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.552Z","type":"tool","status":"warn","source":"validator","phase":"pre","check":"azure-write","detail":"git push","tool":"bash","path":null,"run":"docs/agent-workflow/2026/2026-11-19-90001-sample#R1","task":null,"agent":"copilot-instructions-team-lead","session":"sample"}
+{"v":1,"ts":"2026-11-19T10:50:56.637Z","source":"workflow-state","run":"R1","rev":36,"type":"stage","status":"end","stage":8,"name":"integrate, story check, draft PR (G3)","role":"team-lead","task":null,"node":"pr","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.735Z","source":"workflow-state","run":"R1","rev":37,"type":"gate","gate":"G3","status":"presented","actor":"pm","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.824Z","source":"workflow-state","run":"R1","rev":38,"type":"gate","gate":"G3","status":"approved","actor":"pm","detail":null}
+{"v":1,"ts":"2026-11-19T10:50:56.913Z","source":"workflow-state","run":"R1","rev":39,"type":"stage","status":"start","stage":9,"name":"live result and closeout","role":"pm","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:57.022Z","source":"workflow-state","run":"R1","rev":40,"type":"memory","status":"saved","kind":"fact","actor":"pm","detail":"docs/service-contracts/mem-service.contract.md"}
+{"v":1,"ts":"2026-11-19T10:50:57.108Z","source":"workflow-state","run":"R1","rev":41,"type":"memory","status":"saved","kind":"lesson","actor":"pm","detail":"docs/agent-workflow/2026/2026-11-19-90001-sample/runs/R1/post-mortem.md"}
+{"v":1,"ts":"2026-11-19T10:50:57.210Z","source":"workflow-state","run":"R1","rev":42,"type":"stage","status":"end","stage":9,"name":"live result and closeout","role":"pm","task":null,"node":null,"detail":null}
+{"v":1,"ts":"2026-11-19T10:50:57.300Z","source":"workflow-state","run":"R1","rev":43,"type":"run","status":"end","actor":"pm"}
